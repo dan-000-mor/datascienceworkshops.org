@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Workshops — Техническое обслуживание</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f5f7;
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 650px;
+            width: 90%;
+            background-color: #ffffff;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #24292e;
+            color: #ffffff;
+            padding: 20px 30px;
+            border-bottom: 3px solid #0366d6;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .icon {
+            margin-bottom: 25px;
+        }
+        
+        .icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #0366d6;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            color: #24292e;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #586069;
+            margin-bottom: 30px;
+        }
+        
+        .code-block {
+            background-color: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #24292e;
+            margin-bottom: 30px;
+        }
+        
+        .code-comment {
+            color: #6a737d;
+        }
+        
+        .code-keyword {
+            color: #d73a49;
+        }
+        
+        .code-string {
+            color: #032f62;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            background-color: #fafbfc;
+            border-top: 1px solid #e1e4e8;
+            font-size: 0.9rem;
+            color: #586069;
+        }
+        
+        .footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .content, .header, .footer { padding: 20px; }
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">DataScienceWorkshops.org</h1>
+        </div>
+        
+        <div class="content">
+            <div class="icon">
+                <!-- Статичная иконка графика/данных -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                </svg>
+            </div>
+            
+            <div class="title">Сайт на реконструкции</div>
+            
+
+            
+            <div class="code-block">
+                <span class="code-comment"># Текущий статус системы</span><br>
+                <span class="code-keyword">import</span> status<br><br>
+                system_state = <span class="code-string">"maintenance"</span><br>
+                eta = <span class="code-string">"coming_soon"</span><br><br>
+                <span class="code-keyword">print</span>(<span class="code-string">"Data Science Workshops is updating..."</span>)
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
