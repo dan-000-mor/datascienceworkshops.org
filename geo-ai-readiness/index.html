@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO &amp; AI Search Readiness Scorer, robots.txt AI Rules &amp; llms.txt Generator | Data Science Workshops</title>
+  <meta name="description" content="Audit your site for ChatGPT, Perplexity, and Google AI Overviews (GEO). Score 20 criteria, generate robots.txt for OAI-SearchBot vs GPTBot, and build a valid llms.txt." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/geo-ai-readiness/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GEO / AI Search Readiness Checker &amp; llms.txt Generator" />
+  <meta property="og:description" content="20-point AI Search audit + 2026 AI crawler robots.txt builder (search vs training bots) + llms.txt Markdown generator." />
+  <meta property="og:url" content="https://datascienceworkshops.org/geo-ai-readiness/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tool-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s; }
+    .tool-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: var(--shadow); }
+    .pillar-group { margin-bottom: 18px; }
+    .pillar-head { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 8px; }
+    .chk-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; background: var(--bg); font-size: 0.86rem; font-weight: 500; cursor: pointer; }
+    .chk-row input { margin-top: 3px; cursor: pointer; }
+    .impact-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
+    .imp-high { background: #fef2f2; color: #b91c1c; }
+    .imp-med { background: #fffbeb; color: #b45309; }
+    .imp-search { background: #ecfdf5; color: #065f46; margin-left: 6px; }
+    .imp-train { background: #eff6ff; color: #1d4ed8; margin-left: 6px; }
+    .score-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .score-big { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .pbar-track { height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .pbar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .pbar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; color: var(--text-muted); }
+    .fix-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .fix-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); }
+    .bot-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; background: var(--bg); }
+    .code-panel { background: #0f172a; color: #e2e8f0; border-radius: 11px; padding: 16px; font-family: var(--mono); font-size: 0.81rem; line-height: 1.55; overflow-x: auto; max-height: 440px; white-space: pre; margin: 10px 0 14px; }
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .repeater-item { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .repeater-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .btn-xs { padding: 3px 8px; font-size: 0.75rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--danger); font-weight: 600; }
+    input[type="text"], input[type="url"], textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.9rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+    textarea { resize: vertical; min-height: 64px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GEO AI Search Readiness Scorer & llms.txt Generator",
+        "url": "https://datascienceworkshops.org/geo-ai-readiness/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Anton Cherevashko",
+          "jobTitle": "Private SEO & AI Search (GEO) Specialist",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SEO Tools", "item": "https://datascienceworkshops.org/" },
+          { "@type": "ListItem", "position": 2, "name": "GEO & AI Search Readiness", "item": "https://datascienceworkshops.org/geo-ai-readiness/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between OAI-SearchBot and GPTBot in robots.txt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GPTBot collects pages to train OpenAI foundation models, whereas OAI-SearchBot indexes sites for live ChatGPT Search citations. You can disallow GPTBot while keeping OAI-SearchBot allowed so your brand still appears in ChatGPT answers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does adding llms.txt guarantee citations in ChatGPT or Google AI Overviews?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. llms.txt is a low-cost Markdown index helpful for coding agents, documentation tools, and AEO crawlers, but actual LLM citations still depend primarily on crawler access in robots.txt, server-rendered HTML, unique facts, and off-site brand authority."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Google-Extended and Applebot-Extended work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are policy control tokens rather than standalone server crawlers. Disallowing Google-Extended opts your content out of Gemini model training without deindexing your pages from classic Google Search."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="SEO Tools">
+        <a href="/" class="nav-link">1. ROI Calculator</a>
+        <a href="/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/anchor-ratio-calculator/" class="nav-link">3. Anchor Ratio</a>
+        <a href="/geo-ai-readiness/" class="nav-link active">4. GEO / AI Audit</a>
+        <a href="/programmatic-seo-calculator/" class="nav-link">5. pSEO Scale</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <span class="current">EN</span>
+        <a href="/ru/geo-ai-readiness/" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">GEO / AEO Suite · Updated 2026 Bot Specs</span>
+      <h1>AI Search (GEO) Readiness Audit, robots.txt &amp; llms.txt Suite</h1>
+      <p class="hero-sub">
+        Evaluate how well your site performs for ChatGPT Search, Perplexity, Claude, and Google AI Overviews — then generate exact AI crawler rules and a spec-compliant <code>llms.txt</code> file.
+      </p>
+    </section>
+
+    <div class="tool-tabs" role="tablist">
+      <button type="button" class="tool-tab active" data-tooltab="scorer">1. GEO Readiness Scorer (20 Checks)</button>
+      <button type="button" class="tool-tab" data-tooltab="robots">2. AI Crawlers robots.txt Builder</button>
+      <button type="button" class="tool-tab" data-tooltab="llms">3. llms.txt Generator</button>
+    </div>
+
+    <!-- PANEL 1: GEO SCORER -->
+    <section class="calc-grid" data-toolpanel="scorer" aria-label="GEO Readiness Scorer">
+      <div class="card">
+        <div class="card-title">
+          <span>Audit Checklist</span>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-geo-all" style="padding:5px 10px;font-size:0.78rem;">Select All</button>
+            <button type="button" class="btn" id="btn-geo-none" style="padding:5px 10px;font-size:0.78rem;">Reset</button>
+          </div>
+        </div>
+        <div id="geo-checklist"></div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="score-head">
+          <span class="card-title" style="margin:0;">GEO Readiness Score</span>
+          <span class="score-big" id="geo-score-val">30 / 100</span>
+        </div>
+        <div class="pbar-track" style="height:14px;">
+          <div class="pbar-fill" id="geo-score-fill" style="width:30%;"></div>
+        </div>
+        <div id="geo-score-banner" class="val-banner val-danger">Low AI Visibility</div>
+
+        <div id="pillar-bars" style="margin-bottom:14px;"></div>
+
+        <div class="card-title" style="font-size:0.95rem;margin-bottom:6px;"><span>Prioritized Fix Roadmap</span></div>
+        <div class="fix-list" id="action-plan"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-geo">Copy Audit Report (Markdown)</button>
+          <span class="hint" id="geo-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: ROBOTS.TXT -->
+    <section class="calc-grid" data-toolpanel="robots" style="display:none;" aria-label="AI robots.txt Builder">
+      <div class="card">
+        <div class="card-title"><span>Select 2026 AI Crawler Policy</span></div>
+        <div class="presets-wrap">
+          <button type="button" class="preset-chip active" data-rpreset="citation">Citation-Only (Allow Search, Block Training)</button>
+          <button type="button" class="preset-chip" data-rpreset="all">Max Visibility (Allow All AI)</button>
+          <button type="button" class="preset-chip" data-rpreset="block">Strict Block All AI</button>
+        </div>
+        <div class="field">
+          <label for="r-sitemap">Sitemap URL</label>
+          <input type="url" id="r-sitemap" value="https://example.com/sitemap.xml" />
+        </div>
+        <div id="bot-list"></div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Generated robots.txt Rules</span></div>
+        <pre id="robots-output" class="code-panel" tabindex="0"></pre>
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-robots">Copy Rules</button>
+            <button type="button" class="btn" id="btn-dl-robots">Download robots.txt</button>
+          </div>
+          <span class="hint" id="robots-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LLMS.TXT -->
+    <section class="calc-grid" data-toolpanel="llms" style="display:none;" aria-label="llms.txt Generator">
+      <div class="card">
+        <div class="card-title"><span>Site &amp; Curated Pages</span></div>
+        <div class="field"><label for="l-brand">Brand / Site Name (H1)</label><input type="text" id="l-brand" value="Acme Cloud Platform" /></div>
+        <div class="field"><label for="l-summary">Concise Brand Summary (&gt; Blockquote)</label><textarea id="l-summary">Acme Cloud provides automated observability and deployment pipelines for B2B engineering teams across North America and Europe.</textarea></div>
+        <div class="field"><label for="l-section">Primary Section Heading (H2)</label><input type="text" id="l-section" value="Core Resources" /></div>
+
+        <div id="llms-links-list"></div>
+        <button type="button" class="btn" id="btn-add-llms" style="margin-bottom:14px;">+ Add Link</button>
+
+        <div class="field-row">
+          <div class="field"><label for="l-opt-title">Optional Link Title</label><input type="text" id="l-opt-title" value="Changelog" /></div>
+          <div class="field"><label for="l-opt-url">Optional Link URL</label><input type="url" id="l-opt-url" value="https://example.com/changelog" /></div>
+        </div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Generated /llms.txt (Markdown)</span></div>
+        <pre id="llms-output" class="code-panel" tabindex="0"></pre>
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-llms">Copy llms.txt</button>
+            <button type="button" class="btn" id="btn-dl-llms">Download llms.txt</button>
+          </div>
+          <span class="hint" id="llms-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <article class="kb-section">
+      <h2>2026 AI Crawler Matrix: Search Retrieval vs. Model Training</h2>
+      <p>
+        A common technical SEO mistake is blocking all AI user-agents blindly. In 2026, OpenAI, Anthropic, and Perplexity operate separate crawlers for <strong>training</strong> versus <strong>live search citations</strong>. Blocking search crawlers removes your brand from live AI answers.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Search / User-Fetch Bots (Allow for Citations)</th>
+              <th>Training Bots / Control Tokens</th>
+              <th>Key Nuance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td><code>OAI-SearchBot</code>, <code>ChatGPT-User</code></td>
+              <td><code>GPTBot</code></td>
+              <td>Rules are independent: disallowing <code>GPTBot</code> does not hide you from ChatGPT Search.</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic</strong></td>
+              <td><code>Claude-SearchBot</code>, <code>Claude-User</code></td>
+              <td><code>ClaudeBot</code></td>
+              <td>Disallowing <code>Claude-SearchBot</code> reduces citation visibility inside Claude web search.</td>
+            </tr>
+            <tr>
+              <td><strong>Perplexity</strong></td>
+              <td><code>PerplexityBot</code>, <code>Perplexity-User</code></td>
+              <td>— (Perplexity states search-only)</td>
+              <td>Powers live Perplexity links; blocking it drops your domain from cited sources.</td>
+            </tr>
+            <tr>
+              <td><strong>Google</strong></td>
+              <td><code>Googlebot</code> (Search + AI Overviews)</td>
+              <td><code>Google-Extended</code> (Control Token)</td>
+              <td><code>Google-Extended</code> manages Gemini training/grounding without harming Search rankings.</td>
+            </tr>
+            <tr>
+              <td><strong>Apple</strong></td>
+              <td><code>Applebot</code></td>
+              <td><code>Applebot-Extended</code> (Control Token)</td>
+              <td>Keep <code>Applebot</code> allowed for Safari, Spotlight, and Siri discovery.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <section class="kb-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>What is the difference between OAI-SearchBot and GPTBot in robots.txt?</summary>
+        <p>GPTBot collects pages to train OpenAI foundation models, whereas OAI-SearchBot indexes sites for live ChatGPT Search citations. You can disallow GPTBot while keeping OAI-SearchBot allowed so your brand still appears in ChatGPT answers.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does adding llms.txt guarantee citations in ChatGPT or Google AI Overviews?</summary>
+        <p>No. llms.txt is a low-cost Markdown index helpful for coding agents, documentation tools, and AEO crawlers, but actual LLM citations still depend primarily on crawler access in robots.txt, server-rendered HTML, unique facts, and off-site brand authority.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do Google-Extended and Applebot-Extended work?</summary>
+        <p>They are policy control tokens rather than standalone server crawlers. Disallowing Google-Extended opts your content out of Gemini model training without deindexing your pages from classic Google Search.</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Want Your Brand Cited in ChatGPT, Perplexity &amp; Google AI Overviews?</h2>
+        <p>
+          Developed by <strong>Anton Cherevashko</strong> — Private SEO &amp; AI Search (AEO/GEO) Specialist since 2012 (400+ projects, Google Webmasters Product Expert). I combine classic technical SEO with modern entity &amp; GEO optimization.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Order GEO &amp; SEO Audit →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Methodology &amp; Engineering by <a href="https://cherevashko.com/" target="_blank" rel="noopener">Anton Cherevashko</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/geo-tool.js" defer></script>
+</body>
+</html>

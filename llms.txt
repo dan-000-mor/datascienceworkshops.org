@@ -1,0 +1,29 @@
+# DataScienceWorkshops — Open SEO & AI Search Data Lab
+
+> Free, zero-tracking, browser-based SEO and Generative Engine Optimization (GEO / AEO) calculators, JSON-LD generators, and 2026 search benchmarks. Created and maintained by Anton Cherevashko, Private SEO & AI Search Specialist (in SEO since 2012, 400+ projects, Google Webmasters Product Expert).
+
+All tools run 100% client-side in English and Russian without storing user data, featuring shareable URL parameters and Markdown/CSV exports.
+
+## Interactive SEO & GEO Tools (English)
+
+- [SEO ROI, Budget & Traffic Forecast Calculator](https://datascienceworkshops.org/): Models 12-month compounding organic ROI using gross profit margins, industry ramp-up curves, break-even traffic thresholds, and equivalent Google Ads spend.
+- [Multi-Type Schema.org JSON-LD Generator](https://datascienceworkshops.org/schema-generator/): Builds Google-compliant JSON-LD (2026 Search Gallery standards) with live field validation for Product (including Merchant shipping & return policy), LocalBusiness, Article, Organization, BreadcrumbList, SoftwareApplication, Person (E-E-A-T), and FAQPage.
+- [Anchor Text Ratio & Link Velocity Calculator](https://datascienceworkshops.org/anchor-ratio-calculator/): Calculates referring domain gaps, safe monthly link velocity by domain age, link building budgets, and exact anchor distributions with generated sample texts and CSV/Markdown export.
+- [GEO / AI Search Readiness Audit, robots.txt & llms.txt Suite](https://datascienceworkshops.org/geo-ai-readiness/): 20-point AI Search audit for ChatGPT Search, Perplexity, Claude, and Google AI Overviews, paired with a 2026 AI crawler robots.txt builder (search bots vs. training bots) and an llms.txt generator.
+- [Programmatic SEO Scale & Potential Calculator](https://datascienceworkshops.org/programmatic-seo-calculator/): Estimates total pSEO URL permutations, realistic indexation rates, safe monthly rollout batches by Domain Rating, Scaled Content Abuse risk, and hub-and-spoke URL/Title/H1 architecture.
+
+## Инструменты SEO и GEO (Русский язык)
+
+- [Калькулятор ROI, бюджета и окупаемости SEO](https://datascienceworkshops.org/ru/): Финансовая модель окупаемости SEO на 12 месяцев с учётом маржинальности, темпа разгона ниши, точки безубыточности и экономии по сравнению с Google Ads.
+- [Генератор микроразметки Schema.org JSON-LD](https://datascienceworkshops.org/ru/schema-generator/): Конструктор валидного JSON-LD под стандарты Google 2026 для товаров (с доставкой и возвратом), локального бизнеса, статей, организаций, софта, автора и хлебных крошек.
+- [Калькулятор анкор-листа и скорости линкбилдинга](https://datascienceworkshops.org/ru/anchor-ratio-calculator/): Расчёт дефицита доменов (RD), безопасного темпа закупки ссылок по возрасту сайта, ссылочного бюджета и готовый план анкоров в штуках с выгрузкой в CSV.
+- [GEO / AI-аудит сайта, robots.txt и генератор llms.txt](https://datascienceworkshops.org/ru/geo-ai-readiness/): Скоринг готовности к нейропоиску (20 критериев), конструктор robots.txt с разделением поисковых и обучающих ИИ-ботов и генератор llms.txt.
+- [Калькулятор масштаба и потенциала Programmatic SEO](https://datascienceworkshops.org/ru/programmatic-seo-calculator/): Оценка объёма генерации страниц, прогноза индексации, безопасных батчей выкатки по DR домена, риска Thin Content и 10 проверенных формул pSEO.
+
+## Author & Consulting
+
+- [Anton Cherevashko — Private SEO & AI Search (AEO/GEO) Specialist](https://cherevashko.com/): Official website of the project author (14+ years of SEO experience, technical audits, programmatic SEO architecture, and AI visibility consulting).
+
+## Optional
+
+- [XML Sitemap](https://datascienceworkshops.org/sitemap.xml): Complete bilingual index of all English and Russian tool URLs with hreflang annotations.

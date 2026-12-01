@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор микроразметки Schema.org (JSON-LD) онлайн — стандарты 2026 | Data Science Workshops</title>
+  <meta name="description" content="Бесплатный генератор валидной микроразметки JSON-LD Schema.org для Product (с доставкой и возвратом), LocalBusiness, Article, Organization, Person, SoftwareApp и BreadcrumbList." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/ru/schema-generator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/schema-generator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/schema-generator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/schema-generator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Генератор микроразметки Schema.org (JSON-LD) и гайд 2026" />
+  <meta property="og:description" content="Создавайте чистый JSON-LD с проверкой обязательных полей Google для товаров, локального бизнеса, статей, организаций и хлебных крошек." />
+  <meta property="og:url" content="https://datascienceworkshops.org/ru/schema-generator/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Генератор микроразметки JSON-LD Schema.org",
+        "url": "https://datascienceworkshops.org/ru/schema-generator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Антон Черевашко",
+          "jobTitle": "Частный SEO и AI-специалист (AEO/GEO)",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Инструменты SEO", "item": "https://datascienceworkshops.org/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Генератор Schema JSON-LD", "item": "https://datascienceworkshops.org/ru/schema-generator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="Инструменты SEO">
+        <a href="/ru/" class="nav-link">1. ROI Калькулятор</a>
+        <a href="/ru/schema-generator/" class="nav-link active">2. Schema JSON-LD</a>
+        <span class="nav-link soon" title="Следующий инструмент">3. Анкор-лист <span class="nav-tag">Скоро</span></span>
+        <span class="nav-link soon" title="Следующий инструмент">4. GEO / AI Аудит <span class="nav-tag">Скоро</span></span>
+        <span class="nav-link soon" title="Следующий инструмент">5. pSEO Потенциал <span class="nav-tag">Скоро</span></span>
+      </nav>
+      <div class="lang-switch" aria-label="Переключатель языка">
+        <a href="/schema-generator/" hreflang="en" lang="en">EN</a>
+        <span class="current">RU</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Актуально под требования Google 2026</span>
+      <h1>Генератор микроразметки Schema.org (JSON-LD)</h1>
+      <p class="hero-sub">
+        Соберите валидный код JSON-LD с подсказками по полям Google для товаров (с доставкой и возвратом), локального бизнеса, статей, автора (E-E-A-T), организации, софта и хлебных крошек.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Конструктор микроразметки">
+      <!-- Левая колонка: форма -->
+      <div class="card">
+        <div class="card-title"><span>1. Выберите тип разметки</span></div>
+
+        <div class="schema-tabs" role="tablist">
+          <button type="button" class="schema-tab active" data-schema="Product">Product (Товар)</button>
+          <button type="button" class="schema-tab" data-schema="LocalBusiness">LocalBusiness</button>
+          <button type="button" class="schema-tab" data-schema="Article">Article (Статья)</button>
+          <button type="button" class="schema-tab" data-schema="Organization">Organization</button>
+          <button type="button" class="schema-tab" data-schema="BreadcrumbList">Хлебные крошки</button>
+          <button type="button" class="schema-tab" data-schema="SoftwareApplication">SoftwareApp</button>
+          <button type="button" class="schema-tab" data-schema="Person">Person (E-E-A-T)</button>
+          <button type="button" class="schema-tab" data-schema="FAQPage">FAQPage</button>
+        </div>
+
+        <!-- Product -->
+        <div data-panel="Product">
+          <div class="field"><label for="p-name">Название товара *</label><input type="text" id="p-name" value="Эргономичная механическая клавиатура" /></div>
+          <div class="field"><label for="p-url">URL товара</label><input type="url" id="p-url" value="https://example.com/keyboards/ergo-mech" /></div>
+          <div class="field"><label for="p-image">URL изображения *</label><input type="url" id="p-image" value="https://example.com/images/keyboard.jpg" /></div>
+          <div class="field"><label for="p-desc">Описание</label><textarea id="p-desc">Беспроводная механическая клавиатура в алюминиевом корпусе с поддержкой Hot-Swap.</textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="p-brand">Бренд</label><input type="text" id="p-brand" value="KeyLab" /></div>
+            <div class="field"><label for="p-sku">Артикул (SKU)</label><input type="text" id="p-sku" value="KL-900-BLK" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-price">Цена *</label><input type="text" id="p-price" value="149.00" /></div>
+            <div class="field"><label for="p-curr">Валюта (ISO)</label><input type="text" id="p-curr" value="USD" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-avail">Наличие</label>
+              <select id="p-avail">
+                <option value="https://schema.org/InStock">В наличии (InStock)</option>
+                <option value="https://schema.org/OutOfStock">Нет в наличии (OutOfStock)</option>
+                <option value="https://schema.org/PreOrder">Предзаказ (PreOrder)</option>
+              </select>
+            </div>
+            <div class="field"><label for="p-valid">Цена актуальна до</label><input type="date" id="p-valid" value="2026-12-31" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-rating">Рейтинг (1–5)</label><input type="text" id="p-rating" value="4.8" /></div>
+            <div class="field"><label for="p-reviews">Кол-во отзывов</label><input type="text" id="p-reviews" value="124" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-shipping">Доставка и возврат (Merchant)</label>
+              <select id="p-shipping">
+                <option value="yes">Включить (рекомендуется)</option>
+                <option value="no">Не добавлять</option>
+              </select>
+            </div>
+            <div class="field"><label for="p-country">Код страны</label><input type="text" id="p-country" value="UA" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-ship-cost">Стоимость доставки</label><input type="text" id="p-ship-cost" value="0" /></div>
+            <div class="field"><label for="p-ret-days">Срок возврата (дней)</label><input type="number" id="p-ret-days" value="14" /></div>
+          </div>
+        </div>
+
+        <!-- LocalBusiness -->
+        <div data-panel="LocalBusiness" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="lb-subtype">Подтип бизнеса</label>
+              <select id="lb-subtype">
+                <option value="LocalBusiness">LocalBusiness (Общий)</option>
+                <option value="MedicalClinic">MedicalClinic (Клиника)</option>
+                <option value="Dentist">Dentist (Стоматология)</option>
+                <option value="LegalService">LegalService (Юристы)</option>
+                <option value="AutoRepair">AutoRepair (Автосервис)</option>
+                <option value="Restaurant">Restaurant (Ресторан)</option>
+              </select>
+            </div>
+            <div class="field"><label for="lb-name">Название компании *</label><input type="text" id="lb-name" value="Стоматология Apex Dental" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lb-url">URL сайта</label><input type="url" id="lb-url" value="https://example.com/" /></div>
+            <div class="field"><label for="lb-phone">Телефон</label><input type="text" id="lb-phone" value="+380-44-000-0000" /></div>
+          </div>
+          <div class="field"><label for="lb-image">Фото офиса / Логотип URL</label><input type="url" id="lb-image" value="https://example.com/clinic.jpg" /></div>
+          <div class="field"><label for="lb-street">Улица, дом *</label><input type="text" id="lb-street" value="ул. Крещатик, 15" /></div>
+          <div class="field-row">
+            <div class="field"><label for="lb-city">Город *</label><input type="text" id="lb-city" value="Киев" /></div>
+            <div class="field"><label for="lb-zip">Индекс</label><input type="text" id="lb-zip" value="01001" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lb-country">Страна (ISO)</label><input type="text" id="lb-country" value="UA" /></div>
+            <div class="field"><label for="lb-price">Ценовой сегмент</label><input type="text" id="lb-price" value="$$" /></div>
+          </div>
+          <div class="field"><label for="lb-hours">Часы работы</label><input type="text" id="lb-hours" value="Mo-Fr 09:00-19:00" /></div>
+          <div class="field-row">
+            <div class="field"><label for="lb-lat">Широта (необязательно)</label><input type="text" id="lb-lat" value="50.4501" /></div>
+            <div class="field"><label for="lb-lng">Долгота (необязательно)</label><input type="text" id="lb-lng" value="30.5234" /></div>
+          </div>
+          <div class="field"><label for="lb-sameas">Соцсети и Google Карты (по 1 в строке)</label><textarea id="lb-sameas">https://www.instagram.com/example</textarea></div>
+        </div>
+
+        <!-- Article -->
+        <div data-panel="Article" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="a-type">Тип материала</label>
+              <select id="a-type">
+                <option value="Article">Article</option>
+                <option value="BlogPosting">BlogPosting</option>
+                <option value="NewsArticle">NewsArticle</option>
+              </select>
+            </div>
+            <div class="field"><label for="a-url">Canonical URL статьи</label><input type="url" id="a-url" value="https://example.com/blog/seo-guide" /></div>
+          </div>
+          <div class="field"><label for="a-title">Заголовок (Headline) *</label><input type="text" id="a-title" value="Чек-лист технического SEO на 2026 год" /></div>
+          <div class="field"><label for="a-image">URL обложки статьи *</label><input type="url" id="a-image" value="https://example.com/images/guide.jpg" /></div>
+          <div class="field-row">
+            <div class="field"><label for="a-date">Дата публикации *</label><input type="date" id="a-date" value="2026-10-15" /></div>
+            <div class="field"><label for="a-mod">Дата обновления</label><input type="date" id="a-mod" value="2026-11-20" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="a-author">Имя автора *</label><input type="text" id="a-author" value="Антон Черевашко" /></div>
+            <div class="field"><label for="a-author-url">Страница автора URL</label><input type="url" id="a-author-url" value="https://example.com/about" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="a-pub">Издатель (Сайт)</label><input type="text" id="a-pub" value="Example Media" /></div>
+            <div class="field"><label for="a-pub-logo">Логотип издателя URL</label><input type="url" id="a-pub-logo" value="https://example.com/logo.png" /></div>
+          </div>
+        </div>
+
+        <!-- Organization -->
+        <div data-panel="Organization" style="display:none;">
+          <div class="field"><label for="o-name">Название организации *</label><input type="text" id="o-name" value="Acme Digital" /></div>
+          <div class="field"><label for="o-url">Главная страница URL *</label><input type="url" id="o-url" value="https://example.com/" /></div>
+          <div class="field"><label for="o-logo">URL логотипа (от 112×112px)</label><input type="url" id="o-logo" value="https://example.com/logo.png" /></div>
+          <div class="field-row">
+            <div class="field"><label for="o-email">Email</label><input type="text" id="o-email" value="hello@example.com" /></div>
+            <div class="field"><label for="o-phone">Телефон</label><input type="text" id="o-phone" value="+380-44-000-0000" /></div>
+          </div>
+          <div class="field"><label for="o-sameas">Официальные профили / LinkedIn / YouTube (по 1 в строке)</label><textarea id="o-sameas">https://www.linkedin.com/company/example
+https://t.me/example</textarea></div>
+        </div>
+
+        <!-- BreadcrumbList -->
+        <div data-panel="BreadcrumbList" style="display:none;">
+          <div id="bc-list" class="repeater-list"></div>
+          <button type="button" class="btn" id="btn-add-bc">+ Добавить шаг</button>
+        </div>
+
+        <!-- SoftwareApplication -->
+        <div data-panel="SoftwareApplication" style="display:none;">
+          <div class="field"><label for="sw-name">Название сервиса / приложения *</label><input type="text" id="sw-name" value="RankPulse Analytics" /></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="sw-type">Подтип разметки</label>
+              <select id="sw-type">
+                <option value="SoftwareApplication">SoftwareApplication</option>
+                <option value="WebApplication">WebApplication</option>
+                <option value="MobileApplication">MobileApplication</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sw-cat">Категория</label>
+              <select id="sw-cat">
+                <option value="BusinessApplication">BusinessApplication</option>
+                <option value="DeveloperApplication">DeveloperApplication</option>
+                <option value="UtilitiesApplication">UtilitiesApplication</option>
+                <option value="DesignApplication">DesignApplication</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-os">Платформа / ОС</label><input type="text" id="sw-os" value="Web, macOS, Windows" /></div>
+            <div class="field"><label for="sw-url">URL приложения</label><input type="url" id="sw-url" value="https://example.com/app" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-price">Цена (0 если бесплатно) *</label><input type="text" id="sw-price" value="0" /></div>
+            <div class="field"><label for="sw-curr">Валюта</label><input type="text" id="sw-curr" value="USD" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-rating">Оценка</label><input type="text" id="sw-rating" value="4.9" /></div>
+            <div class="field"><label for="sw-reviews">Кол-во оценок</label><input type="text" id="sw-reviews" value="310" /></div>
+          </div>
+        </div>
+
+        <!-- Person -->
+        <div data-panel="Person" style="display:none;">
+          <div class="field"><label for="pe-name">Имя и фамилия *</label><input type="text" id="pe-name" value="Антон Черевашко" /></div>
+          <div class="field"><label for="pe-job">Должность / специализация</label><input type="text" id="pe-job" value="Частный SEO и AI-специалист" /></div>
+          <div class="field"><label for="pe-url">URL страницы эксперта *</label><input type="url" id="pe-url" value="https://example.com/about" /></div>
+          <div class="field"><label for="pe-image">URL фото</label><input type="url" id="pe-image" value="https://example.com/avatar.jpg" /></div>
+          <div class="field"><label for="pe-org">Компания</label><input type="text" id="pe-org" value="Независимый консультант" /></div>
+          <div class="field"><label for="pe-knows">Экспертиза (через запятую)</label><input type="text" id="pe-knows" value="Техническое SEO, Programmatic SEO, GEO под нейросети" /></div>
+          <div class="field"><label for="pe-sameas">Соцсети / LinkedIn / GitHub (по 1 в строке)</label><textarea id="pe-sameas">https://www.linkedin.com/in/example</textarea></div>
+        </div>
+
+        <!-- FAQPage -->
+        <div data-panel="FAQPage" style="display:none;">
+          <p class="hint" style="margin-top:0;">Важно: в мае 2026 Google полностью убрал визуальные выпадающие блоки FAQ из выдачи. Разметка FAQPage остаётся валидной по Schema.org для машинного чтения, но не даёт расширенного сниппета в Google.</p>
+          <div id="faq-list" class="repeater-list"></div>
+          <button type="button" class="btn" id="btn-add-faq">+ Добавить вопрос</button>
+        </div>
+      </div>
+
+      <!-- Правая колонка: готовый код -->
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>2. Готовый код JSON-LD</span>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="opt-wrap" checked /> Обернуть в &lt;script&gt;</label>
+            <label><input type="checkbox" id="opt-minify" /> Минифицировать</label>
+          </div>
+        </div>
+
+        <div id="val-banner" class="val-banner val-ok">Валидный JSON-LD</div>
+        <pre id="json-output" class="code-panel" tabindex="0"></pre>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-schema">Копировать JSON-LD</button>
+            <button type="button" class="btn" id="btn-dl-schema">Скачать .json</button>
+            <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener" class="btn">Rich Results Test ↗</a>
+            <a href="https://validator.schema.org/" target="_blank" rel="noopener" class="btn">Schema Validator ↗</a>
+          </div>
+          <span class="hint" id="schema-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- База знаний -->
+    <article class="kb-section">
+      <h2>Реальность Schema.org в 2026 году: что работает в Google, а что отключено</h2>
+      <p>
+        Большинство генераторов и статей в поиске до сих пор обещают расширенные сниппеты за типы разметки, которые Google давно упразднил. Ниже — актуальная матрица типов на 2026 год, чтобы вы не тратили время разработки впустую.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Тип разметки</th>
+              <th>Статус в выдаче Google (2026)</th>
+              <th>Зачем внедрять</th>
+              <th>Ключевое требование</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product</strong></td>
+              <td><span class="status-pill pill-active">Активна</span></td>
+              <td>Цена, наличие, звёздочки отзывов, доставка и возврат в сниппете</td>
+              <td>Для полного вида в товарных блоках добавляйте <code>shippingDetails</code> и <code>hasMerchantReturnPolicy</code></td>
+            </tr>
+            <tr>
+              <td><strong>LocalBusiness</strong></td>
+              <td><span class="status-pill pill-active">Активна (Local Pack)</span></td>
+              <td>Связка сайта с Google Картами, часы работы, филиалы</td>
+              <td>Данные NAP (название, адрес, телефон) должны совпадать с профилем GBP</td>
+            </tr>
+            <tr>
+              <td><strong>Article / BlogPosting</strong></td>
+              <td><span class="status-pill pill-active">Активна (даты и авторы)</span></td>
+              <td>Передача авторства (E-E-A-T) и актуальности материала</td>
+              <td>Обязательно указывайте <code>author.url</code> на реальную страницу автора с разметкой <code>Person</code></td>
+            </tr>
+            <tr>
+              <td><strong>Organization и Person</strong></td>
+              <td><span class="status-pill pill-entity">Граф знаний / E-E-A-T</span></td>
+              <td>Склейка бренда и эксперта в графе сущностей и LLM через <code>sameAs</code></td>
+              <td><code>Organization</code> — на главной; <code>Person</code> — на странице «Об авторе/специалисте»</td>
+            </tr>
+            <tr>
+              <td><strong>SoftwareApplication</strong></td>
+              <td><span class="status-pill pill-active">Активна</span></td>
+              <td>Цена тарифа, поддерживаемые ОС и рейтинг в выдаче</td>
+              <td>Обязательны <code>offers</code> и <code>applicationCategory</code></td>
+            </tr>
+            <tr>
+              <td><strong>BreadcrumbList</strong></td>
+              <td><span class="status-pill pill-active">Активна (Десктоп)</span></td>
+              <td>Красивая цепочка навигации в десктопной выдаче</td>
+              <td>Только абсолютные URL и полное совпадение с видимыми крошками</td>
+            </tr>
+            <tr>
+              <td><strong>FAQPage</strong></td>
+              <td><span class="status-pill pill-retired">Сниппет отключён (май 2026)</span></td>
+              <td>Визуальных аккордеонов в Google больше нет; допустима только для семантики</td>
+              <td>Вопросы и ответы обязаны быть видны пользователю на странице 1 к 1</td>
+            </tr>
+            <tr>
+              <td><strong>HowTo / Course Info / ClaimReview</strong></td>
+              <td><span class="status-pill pill-retired">Отключены Google</span></td>
+              <td>Не дают никакого расширенного отображения в Google</td>
+              <td>Не тратьте бюджет разработки на их кастомную интеграцию ради сниппетов</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Совет уровня Senior: связывайте сущности через <code>@id</code> и <code>@graph</code></h3>
+      <p>
+        Не разбрасывайте изолированные блоки JSON-LD по шаблону. Задайте компании постоянный идентификатор <code>"@id": "https://site.com/#organization"</code> на главной, а на страницах статей в <code>Article.publisher</code> ссылайтесь на этот же <code>@id</code>. Так поисковик и нейросети видят цельный граф знаний вашего бренда.
+      </p>
+    </article>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Нужна настройка сложной микроразметки или технического SEO?</h2>
+        <p>
+          Инструмент создан <strong>Антоном Черевашко</strong> — частным SEO и AI-специалистом (AEO/GEO). В SEO с 2012 года, более 400 проектов, Почётный эксперт Google Webmasters. Проектирую масштабируемую <code>@graph</code>-архитектуру для интернет-магазинов, сервисов и медиа.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Обсудить техническое SEO →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Разработка и методика: <a href="https://cherevashko.com/" target="_blank" rel="noopener">Антон Черевашко</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/schema-gen.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор ROI, бюджета и окупаемости SEO (бенчмарки 2026) | Data Science Workshops</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор окупаемости SEO и прогноза органического трафика. Расчёт срока выхода в плюс за 12 месяцев с учётом маржинальности и экономии на Google Ads." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/ru/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Калькулятор ROI и окупаемости SEO-продвижения" />
+  <meta property="og:description" content="Рассчитайте окупаемость SEO, точку безубыточности по трафику и экономию по сравнению с контекстной рекламой." />
+  <meta property="og:url" content="https://datascienceworkshops.org/ru/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Калькулятор ROI и окупаемости SEO",
+        "url": "https://datascienceworkshops.org/ru/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Антон Черевашко",
+          "jobTitle": "Частный SEO и AI-специалист (AEO/GEO)",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Калькулятор ROI SEO",
+            "item": "https://datascienceworkshops.org/ru/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Почему калькулятор строит кривую разгона на 12 месяцев, а не линейный расчёт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В отличие от контекстной рекламы, SEO имеет накопительный эффект. Первые сдвиги от технических правок видны через 1.5–3 месяца, а ощутимый рост трафика и выход на окупаемость обычно происходят на 4–6 месяц в зависимости от конкуренции."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как правильно считать ROI в SEO: от выручки или от валовой прибыли?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Финансово корректно считать от валовой прибыли (Выручка × Маржинальность %). Расчёт от грязного оборота завышает окупаемость, так как не учитывает себестоимость товара или оказания услуги."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какой показатель ROI считается хорошим для SEO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В здоровых проектах точка безубыточности достигается на 4–7 месяц, а чистый ROI за первый год составляет 150–400%+. На второй год рентабельность кратно растёт за счёт накопившегося трафика."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как AI Overviews и нейросети (GEO) влияют на органический CTR в 2026 году?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На информационных запросах ответы ИИ забирают часть кликов, поэтому для высокой окупаемости важно прорабатывать коммерческую семантику, микроразметку и видимость бренда в ответах ChatGPT и Gemini (AEO/GEO)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+<nav class="nav-tools" aria-label="Инструменты SEO">
+        <a href="/ru/" class="nav-link">1. ROI Калькулятор</a>
+        <a href="/ru/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/ru/anchor-ratio-calculator/" class="nav-link">3. Анкор-лист</a>
+        <a href="/ru/geo-ai-readiness/" class="nav-link">4. GEO / AI Аудит</a>
+        <a href="/ru/programmatic-seo-calculator/" class="nav-link">5. pSEO Потенциал</a>
+      </nav>
+      <div class="lang-switch" aria-label="Переключатель языка">
+        <a href="/" hreflang="en" lang="en">EN</a>
+        <span class="current">RU</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Бесплатный инструмент · Всё считается в браузере</span>
+      <h1>Калькулятор ROI, бюджета и окупаемости SEO</h1>
+      <p class="hero-sub">
+        Реалистичная финансовая модель продвижения на 12 месяцев: с учётом маржинальности, темпа разгона ниши, точки безубыточности и эквивалента стоимости трафика в Google Ads.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Интерактивный калькулятор">
+      <!-- Левая колонка: вводные -->
+      <div class="card">
+        <div class="card-title">
+          <span>Параметры проекта</span>
+          <select id="currency" aria-label="Валюта" style="width:auto;padding:5px 10px;font-size:0.85rem;">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₴">UAH (₴)</option>
+            <option value="₽">RUB (₽)</option>
+          </select>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button type="button" class="seg-btn active" data-mode="uplift">От роста трафика (%)</button>
+          <button type="button" class="seg-btn" data-mode="volume">От спроса (частотность)</button>
+        </div>
+
+        <div class="presets-wrap" aria-label="Пресеты по нишам">
+          <button type="button" class="preset-chip active" data-preset="ecom">Интернет-магазин</button>
+          <button type="button" class="preset-chip" data-preset="local">Локальные услуги</button>
+          <button type="button" class="preset-chip" data-preset="saas">SaaS / Сервисы</button>
+          <button type="button" class="preset-chip" data-preset="med">Клиники / Мед</button>
+          <button type="button" class="preset-chip" data-preset="b2b">B2B (высокий чек)</button>
+        </div>
+
+        <div id="mode-uplift-fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="currentVisits">Текущий SEO-трафик <span class="hint">визитов/мес</span></label>
+              <input type="number" id="currentVisits" value="8000" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="upliftPct">Ожидаемый прирост <span class="hint">% роста</span></label>
+              <input type="number" id="upliftPct" value="60" min="1" step="5" />
+            </div>
+          </div>
+        </div>
+
+        <div id="mode-volume-fields" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="searchVolume">Частотность ядра <span class="hint">запросов/мес</span></label>
+              <input type="number" id="searchVolume" value="45000" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="targetCtr">Средний CTR в ТОП <span class="hint">% кликов</span></label>
+              <input type="number" id="targetCtr" value="8" min="0.1" max="100" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="convRate">Конверсия сайта (CR) <span class="hint">% в заказ/лид</span></label>
+            <input type="number" id="convRate" value="1.8" min="0.05" max="100" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="avgOrder">Средний чек / лид <span class="hint">выручка</span></label>
+            <input type="number" id="avgOrder" value="95" min="1" step="5" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="grossMargin">Маржинальность <span class="hint">% прибыли</span></label>
+            <input type="number" id="grossMargin" value="42" min="1" max="100" step="1" />
+          </div>
+          <div class="field">
+            <label for="avgCpc">Цена клика в Ads <span class="hint">для сравнения</span></label>
+            <input type="number" id="avgCpc" value="1.1" min="0.05" step="0.1" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="seoBudget">Бюджет на SEO в мес. <span class="hint">работы + ссылки</span></label>
+            <input type="number" id="seoBudget" value="1800" min="50" step="50" />
+          </div>
+          <div class="field">
+            <label for="rampSpeed">Конкуренция в нише</label>
+            <select id="rampSpeed">
+              <option value="fast">Низкая (разгон 2–3 мес.)</option>
+              <option value="std" selected>Средняя (разгон 4–6 мес.)</option>
+              <option value="comp">Высокая (разгон 6–9 мес.)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: результаты и график -->
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>Прогноз окупаемости на 12 месяцев</span>
+          <span class="hint">Мгновенный пересчёт</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" id="box-roi12">
+            <div class="kpi-label">Чистый ROI за 12 мес.</div>
+            <div class="kpi-val" id="out-roi12">0%</div>
+            <div class="kpi-sub" id="out-runrate">ROI после выхода на цель: 0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Срок окупаемости</div>
+            <div class="kpi-val" id="out-breakeven">Месяц 6</div>
+            <div class="kpi-sub">Накопленная прибыль &ge; затрат</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Доп. трафик на цели</div>
+            <div class="kpi-val" id="out-traffic">+4 800</div>
+            <div class="kpi-sub"><span id="out-leads">86</span> конверсий / мес.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Валовая прибыль / мес.</div>
+            <div class="kpi-val" id="out-profit">$3 447</div>
+            <div class="kpi-sub">За вычетом себестоимости</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Эквивалент Google Ads</div>
+            <div class="kpi-val" id="out-ppc">$5 280</div>
+            <div class="kpi-sub">Сколько стоил бы этот трафик в PPC</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Порог безубыточности</div>
+            <div class="kpi-val" id="out-be-traffic">2 506</div>
+            <div class="kpi-sub">Доп. визитов в мес. для выхода в 0</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-header">
+            <span>Накопленные затраты на SEO vs Валовая прибыль (1–12 мес.)</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#059669"></i>Валовая прибыль</span>
+              <span><i class="dot" style="background:#94a3b8"></i>Затраты на SEO</span>
+            </div>
+          </div>
+          <svg id="roi-chart" class="roi-svg" viewBox="0 0 600 220" role="img" aria-label="График окупаемости SEO за 12 месяцев"></svg>
+        </div>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-copy-link">Скопировать ссылку</button>
+            <button type="button" class="btn" id="btn-copy-report">Скопировать отчёт (Markdown)</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- База знаний -->
+    <article class="kb-section">
+      <h2>Методика расчёта ROI в SEO: формулы и бенчмарки</h2>
+      <p>
+        Большинство простых калькуляторов ошибаются дважды: считают прибыль от грязной выручки и предполагают, что трафик появится в первый же месяц. В реальности модель разделяет <strong>целевой месячный ROI</strong> (после выхода в топ) и <strong>накопительный ROI за 12 месяцев</strong> с учётом лага индексации и набора авторитета.
+      </p>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <strong>1. Чистый ROI по валовой прибыли</strong>
+          <code class="formula-code">((Выручка × Маржа%) − Бюджет) ÷ Бюджет × 100</code>
+          <span class="hint">Показывает реальный финансовый результат с учётом себестоимости.</span>
+        </div>
+        <div class="formula-card">
+          <strong>2. Порог безубыточности (трафик)</strong>
+          <code class="formula-code">Месячный бюджет ÷ (CR% × Чек × Маржа%)</code>
+          <span class="hint">Минимум дополнительных целевых визитов в месяц, чтобы отбить вложения.</span>
+        </div>
+        <div class="formula-card">
+          <strong>3. Ценность трафика по Google Ads</strong>
+          <code class="formula-code">Прирост визитов × Средний CPC в нише</code>
+          <span class="hint">Показывает, сколько пришлось бы платить за тот же объём кликов в контексте.</span>
+        </div>
+      </div>
+
+      <h3>Средние рыночные бенчмарки по нишам (2026)</h3>
+      <p>Ориентировочные показатели для проверки реалистичности прогноза:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ниша</th>
+              <th>Средняя конверсия (CR)</th>
+              <th>Средний CPC в Ads</th>
+              <th>Срок окупаемости</th>
+              <th>Главные точки роста</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Интернет-магазины</strong></td>
+              <td>1.5% – 2.8%</td>
+              <td>$0.80 – $1.90</td>
+              <td>4 – 6 мес.</td>
+              <td>Дерево категорий, фильтры под НЧ, микроразметка Product</td>
+            </tr>
+            <tr>
+              <td><strong>Локальные услуги</strong></td>
+              <td>3.5% – 6.5%</td>
+              <td>$2.20 – $5.00</td>
+              <td>2 – 4 мес.</td>
+              <td>Посадочные под районы/услуги, GBP, разметка LocalBusiness</td>
+            </tr>
+            <tr>
+              <td><strong>Медицина и клиники</strong></td>
+              <td>3.0% – 5.0%</td>
+              <td>$2.50 – $6.50</td>
+              <td>4 – 6 мес.</td>
+              <td>E-E-A-T, профили врачей, структура под симптомы и процедуры</td>
+            </tr>
+            <tr>
+              <td><strong>B2B и SaaS</strong></td>
+              <td>1.2% – 2.5%</td>
+              <td>$4.50 – $12.00+</td>
+              <td>5 – 8 мес.</td>
+              <td>Сравнения, программные посадочные, цитирование в AI (GEO)</td>
+            </tr>
+            <tr>
+              <td><strong>Юриспруденция / Финансы</strong></td>
+              <td>2.0% – 4.0%</td>
+              <td>$7.00 – $25.00+</td>
+              <td>6 – 9 мес.</td>
+              <td>Качественный линкбилдинг, строгий YMYL-фактор</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ориентиры CTR в органической выдаче Google (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Позиция</th>
+              <th>Классическая выдача</th>
+              <th>Выдача с AI Overviews</th>
+              <th>За счёт чего добирать клики</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Топ-1</td><td>24% – 29%</td><td>16% – 21%</td><td>Точное попадание в коммерческий интент + бренд</td></tr>
+            <tr><td>Топ-2 – 3</td><td>11% – 16%</td><td>8% – 12%</td><td>Расширенные сниппеты (цены, FAQ, рейтинг)</td></tr>
+            <tr><td>Топ-4 – 5</td><td>5% – 8%</td><td>4% – 6%</td><td>Внутренняя перелинковка и доработка LSI-кластера</td></tr>
+            <tr><td>Топ-6 – 10</td><td>1.5% – 4%</td><td>1% – 2.5%</td><td>A/B-тест Title и оптимизация под ответы нейросетей</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- FAQ -->
+    <section class="kb-section" aria-label="Частые вопросы">
+      <h2>Частые вопросы (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>Почему калькулятор строит кривую разгона на 12 месяцев, а не линейный расчёт?</summary>
+        <p>В отличие от контекстной рекламы, SEO имеет накопительный эффект. Первые сдвиги от технических правок видны через 1.5–3 месяца, а ощутимый рост трафика и выход на окупаемость обычно происходят на 4–6 месяц в зависимости от конкуренции.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Как правильно считать ROI в SEO: от выручки или от валовой прибыли?</summary>
+        <p>Финансово корректно считать от валовой прибыли (Выручка × Маржинальность %). Расчёт от грязного оборота завышает окупаемость, так как не учитывает себестоимость товара или оказания услуги.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Какой показатель ROI считается хорошим для SEO?</summary>
+        <p>В здоровых проектах точка безубыточности достигается на 4–7 месяц, а чистый ROI за первый год составляет 150–400%+. На второй год рентабельность кратно растёт за счёт накопившегося трафика.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Как AI Overviews и нейросети (GEO) влияют на органический CTR в 2026 году?</summary>
+        <p>На информационных запросах ответы ИИ забирают часть кликов, поэтому для высокой окупаемости важно прорабатывать коммерческую семантику, микроразметку и видимость бренда в ответах ChatGPT и Gemini (AEO/GEO).</p>
+      </details>
+    </section>
+
+    <!-- Блок эксперта + ссылка на cherevashko.com -->
+    <aside class="author-cta">
+      <div>
+        <h2>Нужен точный прогноз трафика и часов под ваш сайт?</h2>
+        <p>
+          Инструмент разработан <strong>Антоном Черевашко</strong> — частным SEO и AI-специалистом (AEO/GEO). Личное ведение проектов без посредников и агентского конвейера. В SEO с 2012 года, более 400 проектов, Почётный эксперт форума Google Webmasters.
+        </p>
+        <div class="author-badges">
+          <span class="author-badge">В SEO с 2012 года</span>
+          <span class="author-badge">Google Product Expert</span>
+          <span class="author-badge">Классическое SEO + GEO под ИИ</span>
+        </div>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Заказать бесплатный экспресс-аудит →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Разработка и методика: <a href="https://cherevashko.com/" target="_blank" rel="noopener">Антон Черевашко</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/roi-calc.js" defer></script>
+</body>
+</html>

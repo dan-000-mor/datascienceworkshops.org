@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор анкор-листа, скорости закупки ссылок и бюджета | Data Science Workshops</title>
+  <meta name="description" content="Онлайн-калькулятор безопасного анкор-листа и ссылочного бюджета. Расчёт дефицита доменов (RD), скорости линкбилдинга и генерация примеров анкоров под ключ и бренд." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/ru/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Калькулятор анкор-листа и скорости линкбилдинга" />
+  <meta property="og:description" content="Рассчитайте безопасный темп прироста ссылок, бюджет и точное количество анкоров каждого типа в штуках с выгрузкой в CSV." />
+  <meta property="og:url" content="https://datascienceworkshops.org/ru/anchor-ratio-calculator/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .stacked-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 14px 0 16px; background: var(--surface-alt); }
+    .stacked-bar > div { height: 100%; transition: width 0.25s ease; }
+    input[type="text"], input[type="url"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+    input[type="text"]:focus, input[type="url"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Калькулятор анкор-листа и ссылочной стратегии SEO",
+        "url": "https://datascienceworkshops.org/ru/anchor-ratio-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Антон Черевашко",
+          "jobTitle": "Частный SEO и AI-специалист (AEO/GEO)",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Инструменты SEO", "item": "https://datascienceworkshops.org/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Калькулятор анкор-листа", "item": "https://datascienceworkshops.org/ru/anchor-ratio-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какая доля точных коммерческих анкоров безопасна в 2026 году?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В большинстве ниш долю прямых коммерческих вхождений стоит держать до 3–5% для главной страницы и до 8–12% для коммерческих разделов. Переспам точными анкорами вызывает пессимизацию в Google."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько ссылок безопасно закупать на молодой сайт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Для доменов младше 6 месяцев оптимальный темп — 4–8 новых ссылающихся доменов в месяц с акцентом на брендовые, безанкорные URL, каталоги и крауд-маркетинг."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Отличается ли анкор-лист для главной и для коммерческих страниц?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Главная страница естественно собирает 45–50%+ брендовых и 20–25% безанкорных ссылок, тогда как на посадочных под услуги и категории выше доля разбавленных, LSI и гибридных анкоров «Бренд + Ключ»."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="Инструменты SEO">
+        <a href="/ru/" class="nav-link">1. ROI Калькулятор</a>
+        <a href="/ru/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/ru/anchor-ratio-calculator/" class="nav-link active">3. Анкор-лист</a>
+        <a href="/ru/geo-ai-readiness/" class="nav-link">4. GEO / AI Аудит</a>
+        <a href="/ru/programmatic-seo-calculator/" class="nav-link">5. pSEO Потенциал</a>
+      </nav>
+      <div class="lang-switch" aria-label="Переключатель языка">
+        <a href="/anchor-ratio-calculator/" hreflang="en" lang="en">EN</a>
+        <span class="current">RU</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Внешняя оптимизация · Защита от фильтров</span>
+      <h1>Калькулятор анкор-листа и скорости линкбилдинга</h1>
+      <p class="hero-sub">
+        Рассчитайте дефицит ссылающихся доменов (RD), безопасный темп прироста в месяц, ссылочный бюджет и точное количество анкоров с готовыми примерами текстов.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Калькулятор анкор-листа">
+      <!-- Левая колонка -->
+      <div class="card">
+        <div class="card-title">
+          <span>Параметры ссылочного профиля</span>
+          <select id="currency" aria-label="Валюта" style="width:auto;padding:5px 10px;font-size:0.85rem;">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₴">UAH (₴)</option>
+            <option value="₽">RUB (₽)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="curRd">Текущих доменов (RD)</label><input type="number" id="curRd" value="18" min="0" /></div>
+          <div class="field"><label for="tgtRd">Медиана ТОП-5 (RD)</label><input type="number" id="tgtRd" value="78" min="1" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="months">Срок кампании (мес.)</label><input type="number" id="months" value="6" min="1" max="36" /></div>
+          <div class="field">
+            <label for="domainAge">Возраст домена</label>
+            <select id="domainAge">
+              <option value="new">Молодой (до 6 мес.)</option>
+              <option value="growing" selected>Растущий (6–24 мес.)</option>
+              <option value="est">Трастовый (2+ года)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="linkCost">Средняя цена ссылки</label><input type="number" id="linkCost" value="180" min="0" step="10" /></div>
+          <div class="field">
+            <label for="pageType">Тип продвигаемой страницы</label>
+            <select id="pageType">
+              <option value="home">Главная страница</option>
+              <option value="commercial" selected>Услуга / Категория</option>
+              <option value="blog">Статья / Инфо-раздел</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="riskTier">Профиль риска стратегии</label>
+          <select id="riskTier">
+            <option value="safe">Консервативный (White-Hat / YMYL)</option>
+            <option value="bal" selected>Сбалансированный (коммерция)</option>
+            <option value="agg">Конкурентный (жёсткая ниша)</option>
+          </select>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+        <div class="card-title" style="font-size:0.98rem;"><span>Генерация примеров анкоров</span></div>
+
+        <div class="field-row">
+          <div class="field"><label for="brandName">Название бренда</label><input type="text" id="brandName" value="AcmeSoft" /></div>
+          <div class="field"><label for="targetKw">Основной ключ</label><input type="text" id="targetKw" value="crm для бизнеса" /></div>
+        </div>
+        <div class="field"><label for="targetUrl">URL посадочной страницы</label><input type="url" id="targetUrl" value="https://example.com/crm" /></div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="card sticky-panel">
+        <div class="card-title"><span>План прироста и распределение анкоров</span></div>
+
+        <div id="risk-banner" class="val-banner val-ok">Низкий риск</div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="kpi-box">
+            <div class="kpi-label">Дефицит доменов (RD)</div>
+            <div class="kpi-val" id="out-gap">60</div>
+            <div class="kpi-sub">Нужно новых доноров</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Скорость линкбилдинга</div>
+            <div class="kpi-val" id="out-vel">10</div>
+            <div class="kpi-sub">Новых RD в месяц</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Бюджет в месяц</div>
+            <div class="kpi-val" id="out-mobudget">$1 800</div>
+            <div class="kpi-sub">Ежемесячные затраты</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Итого бюджет за срок</div>
+            <div class="kpi-val" id="out-totbudget">$10 800</div>
+            <div class="kpi-sub">На весь объём RD</div>
+          </div>
+        </div>
+
+        <div class="stacked-bar" id="stacked-bar" aria-label="Диаграмма распределения анкоров"></div>
+
+        <div class="table-wrap" style="margin-top:0;">
+          <table style="min-width:460px;">
+            <thead>
+              <tr>
+                <th>Тип анкора</th>
+                <th>Доля</th>
+                <th>Штук</th>
+                <th>Примеры текстов</th>
+              </tr>
+            </thead>
+            <tbody id="anchor-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="actions-bar" style="margin-top:14px;">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-md">Копировать план (Markdown)</button>
+            <button type="button" class="btn" id="btn-copy-csv">Копировать CSV</button>
+            <button type="button" class="btn" id="btn-copy-link">Ссылка на расчёт</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- База знаний -->
+    <article class="kb-section">
+      <h2>Справочник по линкбилдингу: типы ссылок и правила анкоров</h2>
+      <p>
+        Эффективность ссылок в Google зависит от <strong>тематичности донора, наличия живого трафика и естественности анкор-листа</strong>. Даже дорогие статьи с бирж не сработают, если 40% ссылок содержат один и тот же прямой коммерческий запрос.
+      </p>
+
+      <h3>Сравнение форматов ссылок (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Формат размещения</th>
+              <th>Уровень риска</th>
+              <th>Главная задача в SEO</th>
+              <th>Какие анкоры ставить</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Digital PR и исследования</strong></td>
+              <td><span class="status-pill pill-active">Минимальный</span></td>
+              <td>Рост траста главной страницы + цитируемость бренда для AI (GEO)</td>
+              <td>Бренд, безанкорный URL, название исследования</td>
+            </tr>
+            <tr>
+              <td><strong>Аутрич / Гостевые статьи</strong></td>
+              <td><span class="status-pill pill-active">Низкий–средний</span></td>
+              <td>Передача тематического веса на коммерческие категории и услуги</td>
+              <td>Бренд + ключ, разбавленные LSI-фразы</td>
+            </tr>
+            <tr>
+              <td><strong>Вклейки в существующие статьи</strong></td>
+              <td><span class="status-pill pill-entity">Средний</span></td>
+              <td>Быстрое усиление за счёт уже проиндексированных страниц с весом</td>
+              <td>Разбавленные, аккуратные точные вхождения</td>
+            </tr>
+            <tr>
+              <td><strong>Крауд, форумы, каталоги</strong></td>
+              <td><span class="status-pill pill-active">Безопасное разбавление</span></td>
+              <td>Разбавление анкор-листа, сигналы NAP, плавная динамика профиля</td>
+              <td>100% бренд, чистый URL, общие слова («тут», «сайт»)</td>
+            </tr>
+            <tr>
+              <td><strong>PBN и склейка дропов</strong></td>
+              <td><span class="status-pill pill-retired">Высокий риск</span></td>
+              <td>Усиление в сверхконкурентных нишах (не для белых брендов без опыта)</td>
+              <td>Опасно перегружать прямыми коммерческими ключами</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Рекомендуемая скорость прироста по возрасту сайта</h3>
+      <ul>
+        <li><strong>Новые домены (0–6 мес.):</strong> 4–8 RD в месяц. Начните с брендовых упоминаний, бизнес-справочников и 75%+ безанкорных/брендовых ссылок.</li>
+        <li><strong>Растущие проекты (6–24 мес.):</strong> 10–20 RD в месяц при условии регулярного обновления контента и роста органики.</li>
+        <li><strong>Зрелые домены (2+ года):</strong> спокойно переваривают 30–60+ RD в месяц, особенно при публикации полезных инструментов и исследований.</li>
+      </ul>
+    </article>
+
+    <section class="kb-section" aria-label="Частые вопросы">
+      <h2>Частые вопросы (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>Какая доля точных коммерческих анкоров безопасна в 2026 году?</summary>
+        <p>В большинстве ниш долю прямых коммерческих вхождений стоит держать до 3–5% для главной страницы и до 8–12% для коммерческих разделов. Переспам точными анкорами вызывает пессимизацию в Google.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Сколько ссылок безопасно закупать на молодой сайт?</summary>
+        <p>Для доменов младше 6 месяцев оптимальный темп — 4–8 новых ссылающихся доменов в месяц с акцентом на брендовые, безанкорные URL, каталоги и крауд-маркетинг.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Отличается ли анкор-лист для главной и для коммерческих страниц?</summary>
+        <p>Да. Главная страница естественно собирает 45–50%+ брендовых и 20–25% безанкорных ссылок, тогда как на посадочных под услуги и категории выше доля разбавленных, LSI и гибридных анкоров «Бренд + Ключ».</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Нужен аудит ссылочного профиля и безопасная стратегия линкбилдинга?</h2>
+        <p>
+          Инструмент разработан <strong>Антоном Черевашко</strong> — частным SEO и AI-специалистом (AEO/GEO). В SEO с 2012 года, 400+ проектов, Почётный эксперт Google Webmasters. Разбираю ссылочный профиль конкурентов и строю стратегии без слива бюджета на заспамленных доноров.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Заказать аудит ссылок →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Разработка и методика: <a href="https://cherevashko.com/" target="_blank" rel="noopener">Антон Черевашко</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/anchor-calc.js" defer></script>
+</body>
+</html>

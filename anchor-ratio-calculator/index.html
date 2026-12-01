@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor Text Ratio &amp; Link Velocity Calculator (Safe SEO Plan) | Data Science Workshops</title>
+  <meta name="description" content="Free SEO anchor text ratio, link velocity, and backlink budget calculator. Generate exact anchor counts and sample texts tailored by page type and domain age." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/anchor-ratio-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anchor Text Ratio &amp; Link Velocity Calculator" />
+  <meta property="og:description" content="Calculate safe monthly backlink velocity, link budget, and exact anchor distributions with ready-to-use anchor sheets." />
+  <meta property="og:url" content="https://datascienceworkshops.org/anchor-ratio-calculator/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .stacked-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 14px 0 16px; background: var(--surface-alt); }
+    .stacked-bar > div { height: 100%; transition: width 0.25s ease; }
+    input[type="text"], input[type="url"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+    input[type="text"]:focus, input[type="url"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SEO Anchor Text Ratio & Link Velocity Calculator",
+        "url": "https://datascienceworkshops.org/anchor-ratio-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Anton Cherevashko",
+          "jobTitle": "Private SEO & AI Search (GEO) Specialist",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SEO Tools", "item": "https://datascienceworkshops.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Anchor Ratio Calculator", "item": "https://datascienceworkshops.org/anchor-ratio-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a safe exact-match anchor text ratio in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For most niches, keep exact-match commercial anchors under 5% for homepages and under 8–12% for inner commercial pages. Over-optimizing exact-match anchors triggers Google's spam filters and diminishes link value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast can a new website acquire backlinks safely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Domains under 6 months old should stay around 4–8 referring domains per month, focusing on brand mentions, directories, and natural PR rather than high-volume exact-match guest posts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do homepage and inner product/service pages need different anchor ratios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Homepages naturally attract 45–50%+ branded and 20–25% naked URL links, whereas commercial category or service pages benefit from higher shares of partial-match, LSI, and brand+keyword hybrid anchors."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="SEO Tools">
+        <a href="/" class="nav-link">1. ROI Calculator</a>
+        <a href="/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/anchor-ratio-calculator/" class="nav-link active">3. Anchor Ratio</a>
+        <a href="/geo-ai-readiness/" class="nav-link">4. GEO / AI Audit</a>
+        <a href="/programmatic-seo-calculator/" class="nav-link">5. pSEO Scale</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <span class="current">EN</span>
+        <a href="/ru/anchor-ratio-calculator/" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Off-Page SEO · Risk-Adjusted Planning</span>
+      <h1>Anchor Text Ratio &amp; Link Velocity Calculator</h1>
+      <p class="hero-sub">
+        Calculate your referring domain gap, safe monthly link velocity, link building budget, and an actionable anchor text distribution sheet with ready-to-use examples.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Anchor & Link Velocity Calculator">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <div class="card-title">
+          <span>Link Profile &amp; Target Gap</span>
+          <select id="currency" aria-label="Currency" style="width:auto;padding:5px 10px;font-size:0.85rem;">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₴">UAH (₴)</option>
+            <option value="₽">RUB (₽)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="curRd">Current Referring Domains</label><input type="number" id="curRd" value="18" min="0" /></div>
+          <div class="field"><label for="tgtRd">Competitor Top-5 Median RD</label><input type="number" id="tgtRd" value="78" min="1" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="months">Campaign Timeline (Months)</label><input type="number" id="months" value="6" min="1" max="36" /></div>
+          <div class="field">
+            <label for="domainAge">Domain Age / Trust Tier</label>
+            <select id="domainAge">
+              <option value="new">New (&lt; 6 months)</option>
+              <option value="growing" selected>Growing (6–24 months)</option>
+              <option value="est">Established (2+ years)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="linkCost">Avg Cost per Quality Link</label><input type="number" id="linkCost" value="180" min="0" step="10" /></div>
+          <div class="field">
+            <label for="pageType">Target Page Type</label>
+            <select id="pageType">
+              <option value="home">Homepage</option>
+              <option value="commercial" selected>Commercial / Service</option>
+              <option value="blog">Blog / Informational</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="riskTier">Anchor Strategy Profile</label>
+          <select id="riskTier">
+            <option value="safe">Conservative (White-Hat / YMYL)</option>
+            <option value="bal" selected>Balanced (Standard Commercial)</option>
+            <option value="agg">Competitive (High-Competition SERP)</option>
+          </select>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+        <div class="card-title" style="font-size:0.98rem;"><span>Generate Sample Anchor Texts</span></div>
+
+        <div class="field-row">
+          <div class="field"><label for="brandName">Brand Name</label><input type="text" id="brandName" value="AcmeSoft" /></div>
+          <div class="field"><label for="targetKw">Primary Keyword</label><input type="text" id="targetKw" value="cloud crm software" /></div>
+        </div>
+        <div class="field"><label for="targetUrl">Target Page URL</label><input type="url" id="targetUrl" value="https://example.com/cloud-crm" /></div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Velocity &amp; Anchor Distribution Plan</span></div>
+
+        <div id="risk-banner" class="val-banner val-ok">Low Risk</div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="kpi-box">
+            <div class="kpi-label">Referring Domain Gap</div>
+            <div class="kpi-val" id="out-gap">60</div>
+            <div class="kpi-sub">New unique domains needed</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Required Link Velocity</div>
+            <div class="kpi-val" id="out-vel">10</div>
+            <div class="kpi-sub">New RDs / month</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Monthly Link Budget</div>
+            <div class="kpi-val" id="out-mobudget">$1,800</div>
+            <div class="kpi-sub">Recurring off-page spend</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Total Campaign Link Spend</div>
+            <div class="kpi-val" id="out-totbudget">$10,800</div>
+            <div class="kpi-sub">Over selected timeline</div>
+          </div>
+        </div>
+
+        <div class="stacked-bar" id="stacked-bar" aria-label="Anchor distribution bar"></div>
+
+        <div class="table-wrap" style="margin-top:0;">
+          <table style="min-width:460px;">
+            <thead>
+              <tr>
+                <th>Anchor Type</th>
+                <th>Share</th>
+                <th>Links</th>
+                <th>Sample Anchor Texts</th>
+              </tr>
+            </thead>
+            <tbody id="anchor-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="actions-bar" style="margin-top:14px;">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-md">Copy Markdown Plan</button>
+            <button type="button" class="btn" id="btn-copy-csv">Copy CSV</button>
+            <button type="button" class="btn" id="btn-copy-link">Copy Share Link</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <article class="kb-section">
+      <h2>Off-Page SEO Reference: Link Types, Anchor Rules &amp; Risk Matrix</h2>
+      <p>
+        Modern link building is judged on <strong>topical relevance, traffic-backed placements, and anchor naturalness</strong>. Even strong outreach placements can underperform or trigger spam devaluation if 40%+ of incoming links repeat the exact commercial keyword.
+      </p>
+
+      <h3>Link Acquisition Channels Compared (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Link Format</th>
+              <th>Spam / Penalty Risk</th>
+              <th>Primary SEO Role</th>
+              <th>Best Anchors to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Digital PR &amp; Data Studies</strong></td>
+              <td><span class="status-pill pill-active">Lowest Risk</span></td>
+              <td>High-DR homepage authority + AI/LLM brand citations</td>
+              <td>Branded, Naked URL, Study Title</td>
+            </tr>
+            <tr>
+              <td><strong>Editorial Guest Posts (Outreach)</strong></td>
+              <td><span class="status-pill pill-active">Low–Medium</span></td>
+              <td>Contextual relevance to inner commercial &amp; SaaS pages</td>
+              <td>Brand + Keyword, Partial-Match, Natural Phrase</td>
+            </tr>
+            <tr>
+              <td><strong>Niche Edits / Link Insertions</strong></td>
+              <td><span class="status-pill pill-entity">Medium</span></td>
+              <td>Fast boost on already-indexed, aged authority articles</td>
+              <td>Partial-Match, LSI, Careful Exact-Match</td>
+            </tr>
+            <tr>
+              <td><strong>Directories, Profiles &amp; Crowd</strong></td>
+              <td><span class="status-pill pill-active">Low Risk (Dilution)</span></td>
+              <td>Safe anchor dilution, NAP trust, natural velocity padding</td>
+              <td>100% Branded, Naked URL, Generic ("website")</td>
+            </tr>
+            <tr>
+              <td><strong>PBNs &amp; Expired Redirects</strong></td>
+              <td><span class="status-pill pill-retired">High Risk</span></td>
+              <td>Aggressive competitive push (not advised for core brands)</td>
+              <td>Avoid stacking exact-match anchors directly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Safe Link Velocity Guidelines by Domain Maturity</h3>
+      <ul>
+        <li><strong>Fresh Domains (0–6 months):</strong> Cap pace around 4–8 RDs/month. Prioritize foundational citations, brand profiles, and 75%+ branded/naked anchors before targeting commercial keywords.</li>
+        <li><strong>Growing Sites (6–24 months):</strong> 10–20 RDs/month is sustainable when paired with steady content publishing and organic traffic growth.</li>
+        <li><strong>Established Brands (2+ years):</strong> Can absorb 30–60+ RDs/month naturally, especially during PR launches or resource-page campaigns.</li>
+      </ul>
+    </article>
+
+    <section class="kb-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>What is a safe exact-match anchor text ratio in 2026?</summary>
+        <p>For most niches, keep exact-match commercial anchors under 5% for homepages and under 8–12% for inner commercial pages. Over-optimizing exact-match anchors triggers Google's spam filters and diminishes link value.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How fast can a new website acquire backlinks safely?</summary>
+        <p>Domains under 6 months old should stay around 4–8 referring domains per month, focusing on brand mentions, directories, and natural PR rather than high-volume exact-match guest posts.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do homepage and inner product/service pages need different anchor ratios?</summary>
+        <p>Yes. Homepages naturally attract 45–50%+ branded and 20–25% naked URL links, whereas commercial category or service pages benefit from higher shares of partial-match, LSI, and brand+keyword hybrid anchors.</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Need a Custom Backlink Gap Audit &amp; Safe Outreach Roadmap?</h2>
+        <p>
+          Created by <strong>Anton Cherevashko</strong> — Private SEO &amp; AI Search (AEO/GEO) Specialist since 2012 (400+ projects, Google Webmasters Product Expert). I audit competitor link profiles and design safe, ROI-positive link strategies without toxic donor waste.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Order Link Profile Audit →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Methodology &amp; Engineering by <a href="https://cherevashko.com/" target="_blank" rel="noopener">Anton Cherevashko</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/anchor-calc.js" defer></script>
+</body>
+</html>

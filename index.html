@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO ROI &amp; Traffic Forecast Calculator (2026 Benchmarks) | Data Science Workshops</title>
+  <meta name="description" content="Free interactive SEO ROI, budget, and break-even calculator. Model 12-month organic traffic growth, gross-profit ROI, and Google Ads savings with industry benchmarks." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SEO ROI &amp; Traffic Forecast Calculator (2026 Benchmarks)" />
+  <meta property="og:description" content="Calculate 12-month SEO payback timeline, gross-profit ROI, break-even traffic, and equivalent Google Ads value." />
+  <meta property="og:url" content="https://datascienceworkshops.org/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SEO ROI & Traffic Forecast Calculator",
+        "url": "https://datascienceworkshops.org/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Anton Cherevashko",
+          "jobTitle": "Private SEO & AI Search (GEO) Specialist",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SEO ROI Calculator",
+            "item": "https://datascienceworkshops.org/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does this calculator model SEO ROI with a 12-month ramp-up curve instead of a flat number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike PPC ads, SEO compounds over time. Initial technical fixes and content indexing take 1.5 to 3 months to show movement, while meaningful traffic and positive cumulative ROI typically materialize between months 4 and 6 depending on niche competition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I calculate SEO ROI using gross revenue or gross profit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gross profit (Revenue multiplied by your Gross Margin %) gives a realistic financial decision metric. Calculating ROI on raw revenue ignores fulfillment, COGS, and service delivery costs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good ROI benchmark for SEO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most healthy campaigns reach break-even between months 4 and 7 and achieve a 12-month net ROI of 150% to 400%+, with compounding returns accelerating in Year 2 as fixed setup costs drop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do AI Overviews and GEO affect organic CTR in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Informational queries with AI Overviews see lower top-of-page CTR than classic SERPs, which makes optimizing for commercial intent, brand citations in ChatGPT/Gemini (GEO), and high-converting landing pages essential for positive ROI."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+<nav class="nav-tools" aria-label="SEO Tools">
+        <a href="/" class="nav-link">1. ROI Calculator</a>
+        <a href="/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/anchor-ratio-calculator/" class="nav-link">3. Anchor Ratio</a>
+        <a href="/geo-ai-readiness/" class="nav-link">4. GEO / AI Audit</a>
+        <a href="/programmatic-seo-calculator/" class="nav-link">5. pSEO Scale</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <span class="current">EN</span>
+        <a href="/ru/" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Free Browser Tool · Zero Data Stored</span>
+      <h1>SEO ROI, Budget &amp; Traffic Forecast Calculator</h1>
+      <p class="hero-sub">
+        Model realistic 12-month organic search returns using gross profit margins, industry ramp-up curves, break-even traffic thresholds, and equivalent Google Ads spend.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Interactive Calculator">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <div class="card-title">
+          <span>Campaign Parameters</span>
+          <select id="currency" aria-label="Currency" style="width:auto;padding:5px 10px;font-size:0.85rem;">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₴">UAH (₴)</option>
+            <option value="₽">RUB (₽)</option>
+          </select>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button type="button" class="seg-btn active" data-mode="uplift">Traffic Uplift (%)</button>
+          <button type="button" class="seg-btn" data-mode="volume">Keyword Demand</button>
+        </div>
+
+        <div class="presets-wrap" aria-label="Industry presets">
+          <button type="button" class="preset-chip active" data-preset="ecom">E-commerce</button>
+          <button type="button" class="preset-chip" data-preset="local">Local Services</button>
+          <button type="button" class="preset-chip" data-preset="saas">SaaS</button>
+          <button type="button" class="preset-chip" data-preset="med">Clinics / Med</button>
+          <button type="button" class="preset-chip" data-preset="b2b">High-Ticket B2B</button>
+        </div>
+
+        <div id="mode-uplift-fields">
+          <div class="field-row">
+            <div class="field">
+              <label for="currentVisits">Current Organic / mo <span class="hint">Sessions</span></label>
+              <input type="number" id="currentVisits" value="8000" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="upliftPct">Target Uplift <span class="hint">% growth</span></label>
+              <input type="number" id="upliftPct" value="60" min="1" step="5" />
+            </div>
+          </div>
+        </div>
+
+        <div id="mode-volume-fields" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="searchVolume">Total Search Volume <span class="hint">Searches/mo</span></label>
+              <input type="number" id="searchVolume" value="45000" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="targetCtr">Expected Avg CTR <span class="hint">% (Top 3–10)</span></label>
+              <input type="number" id="targetCtr" value="8" min="0.1" max="100" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="convRate">Conversion Rate <span class="hint">% to sale/lead</span></label>
+            <input type="number" id="convRate" value="1.8" min="0.05" max="100" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="avgOrder">Avg Order / Lead Value <span class="hint">Revenue</span></label>
+            <input type="number" id="avgOrder" value="95" min="1" step="5" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="grossMargin">Gross Margin <span class="hint">% profit</span></label>
+            <input type="number" id="grossMargin" value="42" min="1" max="100" step="1" />
+          </div>
+          <div class="field">
+            <label for="avgCpc">Google Ads CPC <span class="hint">Benchmark</span></label>
+            <input type="number" id="avgCpc" value="1.1" min="0.05" step="0.1" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="seoBudget">Monthly SEO Budget <span class="hint">Work + Links</span></label>
+            <input type="number" id="seoBudget" value="1800" min="50" step="50" />
+          </div>
+          <div class="field">
+            <label for="rampSpeed">Niche Competition</label>
+            <select id="rampSpeed">
+              <option value="fast">Low (Fast: 2–3 mo)</option>
+              <option value="std" selected>Medium (Std: 4–6 mo)</option>
+              <option value="comp">High (Hard: 6–9 mo)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results & Chart -->
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>12-Month Financial Projection</span>
+          <span class="hint">Updates live</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" id="box-roi12">
+            <div class="kpi-label">12-Month Net ROI</div>
+            <div class="kpi-val" id="out-roi12">0%</div>
+            <div class="kpi-sub" id="out-runrate">Run-Rate Monthly ROI: 0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Break-Even Timeline</div>
+            <div class="kpi-val" id="out-breakeven">Month 6</div>
+            <div class="kpi-sub">Cumulative profit &ge; spend</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Added Monthly Traffic</div>
+            <div class="kpi-val" id="out-traffic">+4,800</div>
+            <div class="kpi-sub"><span id="out-leads">86</span> conversions / mo at target</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Gross Profit / mo (Target)</div>
+            <div class="kpi-val" id="out-profit">$3,447</div>
+            <div class="kpi-sub">After COGS / margin</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Google Ads Equivalent</div>
+            <div class="kpi-val" id="out-ppc">$5,280</div>
+            <div class="kpi-sub">Monthly PPC savings</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Break-Even Traffic</div>
+            <div class="kpi-val" id="out-be-traffic">2,506</div>
+            <div class="kpi-sub">Monthly visits to cover fee</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-header">
+            <span>Cumulative SEO Spend vs. Cumulative Gross Profit (Months 1–12)</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#059669"></i>Gross Profit</span>
+              <span><i class="dot" style="background:#94a3b8"></i>SEO Cost</span>
+            </div>
+          </div>
+          <svg id="roi-chart" class="roi-svg" viewBox="0 0 600 220" role="img" aria-label="12 month cumulative ROI chart"></svg>
+        </div>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-copy-link">Copy Share Link</button>
+            <button type="button" class="btn" id="btn-copy-report">Copy Markdown Report</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <article class="kb-section">
+      <h2>How SEO ROI Is Calculated (Methodology &amp; Formulas)</h2>
+      <p>
+        Standard ROI calculators distort reality by assuming instant traffic on Day 1 or measuring return against top-line revenue rather than gross profit. This model separates <strong>Run-Rate ROI</strong> (performance once target rankings stabilize) from <strong>12-Month Cumulative ROI</strong> (accounting for technical implementation, indexing lag, and authority growth).
+      </p>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <strong>1. Gross-Profit SEO ROI</strong>
+          <code class="formula-code">((Organic Revenue × Margin%) − SEO Cost) ÷ SEO Cost × 100</code>
+          <span class="hint">Reflects true contribution margin rather than vanity revenue.</span>
+        </div>
+        <div class="formula-card">
+          <strong>2. Break-Even Monthly Traffic</strong>
+          <code class="formula-code">Monthly SEO Budget ÷ (CR% × AOV × Margin%)</code>
+          <span class="hint">Minimum extra qualified visits needed every month to cover SEO spend.</span>
+        </div>
+        <div class="formula-card">
+          <strong>3. Equivalent PPC Traffic Value</strong>
+          <code class="formula-code">Added Organic Visits × Industry Google Ads CPC</code>
+          <span class="hint">Shows how much the same monthly traffic would cost via paid search.</span>
+        </div>
+      </div>
+
+      <h3>2026 Industry Benchmarks (Organic CTR, Conversion Rate &amp; CPC)</h3>
+      <p>Use these directional benchmarks when modeling scenarios in the calculator above:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Industry / Vertical</th>
+              <th>Typical Organic CR</th>
+              <th>Avg Google Ads CPC</th>
+              <th>Expected Break-Even</th>
+              <th>Primary Growth Lever</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>E-commerce (Retail)</strong></td>
+              <td>1.5% – 2.8%</td>
+              <td>$0.80 – $1.90</td>
+              <td>4 – 6 months</td>
+              <td>Category architecture, faceted indexing, Product schema</td>
+            </tr>
+            <tr>
+              <td><strong>Local Services (Home, Auto)</strong></td>
+              <td>3.5% – 6.5%</td>
+              <td>$2.20 – $5.00</td>
+              <td>2 – 4 months</td>
+              <td>Geo-landing pages, Google Business Profile, LocalBusiness schema</td>
+            </tr>
+            <tr>
+              <td><strong>Medical &amp; Dental Clinics</strong></td>
+              <td>3.0% – 5.0%</td>
+              <td>$2.50 – $6.50</td>
+              <td>4 – 6 months</td>
+              <td>E-E-A-T signals, doctor profiles, service + neighborhood pages</td>
+            </tr>
+            <tr>
+              <td><strong>B2B &amp; SaaS</strong></td>
+              <td>1.2% – 2.5%</td>
+              <td>$4.50 – $12.00+</td>
+              <td>5 – 8 months</td>
+              <td>Comparison pages, programmatic use-cases, AI/GEO citations</td>
+            </tr>
+            <tr>
+              <td><strong>Legal &amp; Finance</strong></td>
+              <td>2.0% – 4.0%</td>
+              <td>$7.00 – $25.00+</td>
+              <td>6 – 9 months</td>
+              <td>High-authority link acquisition, deep YMYL compliance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Organic CTR Reference by SERP Position (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ranking Position</th>
+              <th>Classic Commercial SERP</th>
+              <th>SERP with AI Overviews</th>
+              <th>Recommended Target Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Position #1</td><td>24% – 29%</td><td>16% – 21%</td><td>Exact-intent landing pages + brand strength</td></tr>
+            <tr><td>Position #2 – #3</td><td>11% – 16%</td><td>8% – 12%</td><td>Rich snippets (FAQ, Pricing, Product)</td></tr>
+            <tr><td>Position #4 – #5</td><td>5% – 8%</td><td>4% – 6%</td><td>Internal linking + semantic expansion</td></tr>
+            <tr><td>Position #6 – #10</td><td>1.5% – 4%</td><td>1% – 2.5%</td><td>Title/Meta CTR testing &amp; GEO optimization</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- FAQ -->
+    <section class="kb-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>Why does this calculator model SEO ROI with a 12-month ramp-up curve instead of a flat number?</summary>
+        <p>Unlike PPC ads, SEO compounds over time. Initial technical fixes and content indexing take 1.5 to 3 months to show movement, while meaningful traffic and positive cumulative ROI typically materialize between months 4 and 6 depending on niche competition.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Should I calculate SEO ROI using gross revenue or gross profit?</summary>
+        <p>Gross profit (Revenue multiplied by your Gross Margin %) gives a realistic financial decision metric. Calculating ROI on raw revenue ignores fulfillment, COGS, and service delivery costs.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is a good ROI benchmark for SEO?</summary>
+        <p>Most healthy campaigns reach break-even between months 4 and 7 and achieve a 12-month net ROI of 150% to 400%+, with compounding returns accelerating in Year 2 as fixed setup costs drop.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do AI Overviews and GEO affect organic CTR in 2026?</summary>
+        <p>Informational queries with AI Overviews see lower top-of-page CTR than classic SERPs, which makes optimizing for commercial intent, brand citations in ChatGPT/Gemini (GEO), and high-converting landing pages essential for positive ROI.</p>
+      </details>
+    </section>
+
+    <!-- Expert Author CTA -->
+    <aside class="author-cta">
+      <div>
+        <h2>Need an Accurate Traffic &amp; Budget Forecast for Your Exact Domain?</h2>
+        <p>
+          Developed by <strong>Anton Cherevashko</strong> — Private SEO &amp; AI Search (AEO/GEO) Specialist working directly without agency middlemen. In SEO since 2012, 400+ completed projects, Google Webmasters Product Expert.
+        </p>
+        <div class="author-badges">
+          <span class="author-badge">14+ Years in SEO</span>
+          <span class="author-badge">Google Product Expert</span>
+          <span class="author-badge">Classic SEO + ChatGPT/Gemini GEO</span>
+        </div>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Request Free Express Audit →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Methodology &amp; Engineering by <a href="https://cherevashko.com/" target="_blank" rel="noopener">Anton Cherevashko</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/roi-calc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free JSON-LD Schema.org Generator (2026 Google Rich Results) | Data Science Workshops</title>
+  <meta name="description" content="Generate valid Schema.org JSON-LD markup for Product (with shipping &amp; return policy), LocalBusiness, Article, Organization, SoftwareApplication, Person, and BreadcrumbList." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/schema-generator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/schema-generator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/schema-generator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/schema-generator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JSON-LD Schema.org Generator &amp; 2026 Rich Results Guide" />
+  <meta property="og:description" content="Build Google-compliant structured data with live validation checks for Product, LocalBusiness, Article, Person, Organization, and Breadcrumbs." />
+  <meta property="og:url" content="https://datascienceworkshops.org/schema-generator/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "JSON-LD Schema.org Markup Generator",
+        "url": "https://datascienceworkshops.org/schema-generator/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Anton Cherevashko",
+          "jobTitle": "Private SEO & AI Search (GEO) Specialist",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SEO Tools", "item": "https://datascienceworkshops.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Schema JSON-LD Generator", "item": "https://datascienceworkshops.org/schema-generator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="SEO Tools">
+        <a href="/" class="nav-link">1. ROI Calculator</a>
+        <a href="/schema-generator/" class="nav-link active">2. Schema JSON-LD</a>
+        <span class="nav-link soon" title="Coming next">3. Anchor Ratio <span class="nav-tag">Soon</span></span>
+        <span class="nav-link soon" title="Coming next">4. GEO / AI Audit <span class="nav-tag">Soon</span></span>
+        <span class="nav-link soon" title="Coming next">5. pSEO Scale <span class="nav-tag">Soon</span></span>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <span class="current">EN</span>
+        <a href="/ru/schema-generator/" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Updated for 2026 Google Search Gallery</span>
+      <h1>Multi-Type Schema.org JSON-LD Generator</h1>
+      <p class="hero-sub">
+        Build clean, Google-compliant structured data with live field checks for Product Merchant Listings, LocalBusiness, Article, Person (E-E-A-T), Organization, Software, and Breadcrumbs.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Schema Builder">
+      <!-- Left: Form -->
+      <div class="card">
+        <div class="card-title"><span>1. Select Schema Type</span></div>
+
+        <div class="schema-tabs" role="tablist">
+          <button type="button" class="schema-tab active" data-schema="Product">Product</button>
+          <button type="button" class="schema-tab" data-schema="LocalBusiness">LocalBusiness</button>
+          <button type="button" class="schema-tab" data-schema="Article">Article</button>
+          <button type="button" class="schema-tab" data-schema="Organization">Organization</button>
+          <button type="button" class="schema-tab" data-schema="BreadcrumbList">BreadcrumbList</button>
+          <button type="button" class="schema-tab" data-schema="SoftwareApplication">SoftwareApp</button>
+          <button type="button" class="schema-tab" data-schema="Person">Person (E-E-A-T)</button>
+          <button type="button" class="schema-tab" data-schema="FAQPage">FAQPage (Entity)</button>
+        </div>
+
+        <!-- Product -->
+        <div data-panel="Product">
+          <div class="field"><label for="p-name">Product Name *</label><input type="text" id="p-name" value="Ergonomic Mechanical Keyboard" /></div>
+          <div class="field"><label for="p-url">Product URL</label><input type="url" id="p-url" value="https://example.com/keyboards/ergo-mech" /></div>
+          <div class="field"><label for="p-image">Product Image URL *</label><input type="url" id="p-image" value="https://example.com/images/keyboard.jpg" /></div>
+          <div class="field"><label for="p-desc">Description</label><textarea id="p-desc">Wireless hot-swappable ergonomic mechanical keyboard with aluminum frame.</textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="p-brand">Brand</label><input type="text" id="p-brand" value="KeyLab" /></div>
+            <div class="field"><label for="p-sku">SKU</label><input type="text" id="p-sku" value="KL-900-BLK" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-price">Price *</label><input type="text" id="p-price" value="149.00" /></div>
+            <div class="field"><label for="p-curr">Currency</label><input type="text" id="p-curr" value="USD" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-avail">Availability</label>
+              <select id="p-avail">
+                <option value="https://schema.org/InStock">InStock</option>
+                <option value="https://schema.org/OutOfStock">OutOfStock</option>
+                <option value="https://schema.org/PreOrder">PreOrder</option>
+              </select>
+            </div>
+            <div class="field"><label for="p-valid">Price Valid Until</label><input type="date" id="p-valid" value="2026-12-31" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-rating">Rating Value (1–5)</label><input type="text" id="p-rating" value="4.8" /></div>
+            <div class="field"><label for="p-reviews">Review Count</label><input type="text" id="p-reviews" value="124" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-shipping">Merchant Shipping &amp; Returns</label>
+              <select id="p-shipping">
+                <option value="yes">Include (Recommended)</option>
+                <option value="no">Omit</option>
+              </select>
+            </div>
+            <div class="field"><label for="p-country">Country Code</label><input type="text" id="p-country" value="US" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="p-ship-cost">Shipping Rate</label><input type="text" id="p-ship-cost" value="0" /></div>
+            <div class="field"><label for="p-ret-days">Return Window (Days)</label><input type="number" id="p-ret-days" value="30" /></div>
+          </div>
+        </div>
+
+        <!-- LocalBusiness -->
+        <div data-panel="LocalBusiness" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="lb-subtype">Business Type</label>
+              <select id="lb-subtype">
+                <option value="LocalBusiness">LocalBusiness</option>
+                <option value="MedicalClinic">MedicalClinic</option>
+                <option value="Dentist">Dentist</option>
+                <option value="LegalService">LegalService</option>
+                <option value="AutoRepair">AutoRepair</option>
+                <option value="Restaurant">Restaurant</option>
+              </select>
+            </div>
+            <div class="field"><label for="lb-name">Business Name *</label><input type="text" id="lb-name" value="Apex Dental Studio" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lb-url">Website URL</label><input type="url" id="lb-url" value="https://example.com/" /></div>
+            <div class="field"><label for="lb-phone">Telephone</label><input type="text" id="lb-phone" value="+1-555-019-2834" /></div>
+          </div>
+          <div class="field"><label for="lb-image">Storefront / Logo Image URL</label><input type="url" id="lb-image" value="https://example.com/clinic.jpg" /></div>
+          <div class="field"><label for="lb-street">Street Address *</label><input type="text" id="lb-street" value="742 Evergreen Terrace, Suite 200" /></div>
+          <div class="field-row">
+            <div class="field"><label for="lb-city">City *</label><input type="text" id="lb-city" value="Austin" /></div>
+            <div class="field"><label for="lb-zip">Postal Code</label><input type="text" id="lb-zip" value="78701" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lb-country">Country Code</label><input type="text" id="lb-country" value="US" /></div>
+            <div class="field"><label for="lb-price">Price Range</label><input type="text" id="lb-price" value="$$" /></div>
+          </div>
+          <div class="field"><label for="lb-hours">Opening Hours</label><input type="text" id="lb-hours" value="Mo-Fr 09:00-18:00" /></div>
+          <div class="field-row">
+            <div class="field"><label for="lb-lat">Latitude (optional)</label><input type="text" id="lb-lat" value="30.2672" /></div>
+            <div class="field"><label for="lb-lng">Longitude (optional)</label><input type="text" id="lb-lng" value="-97.7431" /></div>
+          </div>
+          <div class="field"><label for="lb-sameas">Social / GBP Profiles (one per line)</label><textarea id="lb-sameas">https://www.instagram.com/example</textarea></div>
+        </div>
+
+        <!-- Article -->
+        <div data-panel="Article" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="a-type">Article Type</label>
+              <select id="a-type">
+                <option value="Article">Article</option>
+                <option value="BlogPosting">BlogPosting</option>
+                <option value="NewsArticle">NewsArticle</option>
+              </select>
+            </div>
+            <div class="field"><label for="a-url">Canonical URL</label><input type="url" id="a-url" value="https://example.com/blog/seo-guide" /></div>
+          </div>
+          <div class="field"><label for="a-title">Headline *</label><input type="text" id="a-title" value="Technical SEO Checklist for 2026" /></div>
+          <div class="field"><label for="a-image">Featured Image URL *</label><input type="url" id="a-image" value="https://example.com/images/guide.jpg" /></div>
+          <div class="field-row">
+            <div class="field"><label for="a-date">Date Published *</label><input type="date" id="a-date" value="2026-10-15" /></div>
+            <div class="field"><label for="a-mod">Date Modified</label><input type="date" id="a-mod" value="2026-11-20" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="a-author">Author Name *</label><input type="text" id="a-author" value="Jane Doe" /></div>
+            <div class="field"><label for="a-author-url">Author Profile URL</label><input type="url" id="a-author-url" value="https://example.com/authors/jane-doe" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="a-pub">Publisher Name</label><input type="text" id="a-pub" value="Example Media" /></div>
+            <div class="field"><label for="a-pub-logo">Publisher Logo URL</label><input type="url" id="a-pub-logo" value="https://example.com/logo.png" /></div>
+          </div>
+        </div>
+
+        <!-- Organization -->
+        <div data-panel="Organization" style="display:none;">
+          <div class="field"><label for="o-name">Organization Name *</label><input type="text" id="o-name" value="Acme Cloud Solutions" /></div>
+          <div class="field"><label for="o-url">Homepage URL *</label><input type="url" id="o-url" value="https://example.com/" /></div>
+          <div class="field"><label for="o-logo">Logo URL (min 112×112px)</label><input type="url" id="o-logo" value="https://example.com/logo.png" /></div>
+          <div class="field-row">
+            <div class="field"><label for="o-email">Contact Email</label><input type="text" id="o-email" value="hello@example.com" /></div>
+            <div class="field"><label for="o-phone">Phone</label><input type="text" id="o-phone" value="+1-555-010-9900" /></div>
+          </div>
+          <div class="field"><label for="o-sameas">Official Profiles / Wikipedia / LinkedIn (one per line)</label><textarea id="o-sameas">https://www.linkedin.com/company/example
+https://x.com/example</textarea></div>
+        </div>
+
+        <!-- BreadcrumbList -->
+        <div data-panel="BreadcrumbList" style="display:none;">
+          <div id="bc-list" class="repeater-list"></div>
+          <button type="button" class="btn" id="btn-add-bc">+ Add Breadcrumb Step</button>
+        </div>
+
+        <!-- SoftwareApplication -->
+        <div data-panel="SoftwareApplication" style="display:none;">
+          <div class="field"><label for="sw-name">App Name *</label><input type="text" id="sw-name" value="RankPulse Analytics" /></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="sw-type">Schema Subtype</label>
+              <select id="sw-type">
+                <option value="SoftwareApplication">SoftwareApplication</option>
+                <option value="WebApplication">WebApplication</option>
+                <option value="MobileApplication">MobileApplication</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sw-cat">Application Category</label>
+              <select id="sw-cat">
+                <option value="BusinessApplication">BusinessApplication</option>
+                <option value="DeveloperApplication">DeveloperApplication</option>
+                <option value="UtilitiesApplication">UtilitiesApplication</option>
+                <option value="DesignApplication">DesignApplication</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-os">Operating System</label><input type="text" id="sw-os" value="Web, macOS, Windows" /></div>
+            <div class="field"><label for="sw-url">App URL</label><input type="url" id="sw-url" value="https://example.com/app" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-price">Price (0 for Free) *</label><input type="text" id="sw-price" value="0" /></div>
+            <div class="field"><label for="sw-curr">Currency</label><input type="text" id="sw-curr" value="USD" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="sw-rating">Rating Value</label><input type="text" id="sw-rating" value="4.9" /></div>
+            <div class="field"><label for="sw-reviews">Rating Count</label><input type="text" id="sw-reviews" value="310" /></div>
+          </div>
+        </div>
+
+        <!-- Person -->
+        <div data-panel="Person" style="display:none;">
+          <div class="field"><label for="pe-name">Full Name *</label><input type="text" id="pe-name" value="Anton Cherevashko" /></div>
+          <div class="field"><label for="pe-job">Job Title / Role</label><input type="text" id="pe-job" value="Private SEO &amp; AI Search Specialist" /></div>
+          <div class="field"><label for="pe-url">Canonical Profile URL *</label><input type="url" id="pe-url" value="https://example.com/about" /></div>
+          <div class="field"><label for="pe-image">Portrait Photo URL</label><input type="url" id="pe-image" value="https://example.com/avatar.jpg" /></div>
+          <div class="field"><label for="pe-org">Works For (Organization)</label><input type="text" id="pe-org" value="Independent Consultant" /></div>
+          <div class="field"><label for="pe-knows">Knows About (comma-separated)</label><input type="text" id="pe-knows" value="Technical SEO, Programmatic SEO, Generative Engine Optimization" /></div>
+          <div class="field"><label for="pe-sameas">Profiles / LinkedIn / GitHub (one per line)</label><textarea id="pe-sameas">https://www.linkedin.com/in/example</textarea></div>
+        </div>
+
+        <!-- FAQPage -->
+        <div data-panel="FAQPage" style="display:none;">
+          <p class="hint" style="margin-top:0;">Note: Google retired visual FAQ dropdowns in May 2026, so FAQPage markup no longer alters Google SERP appearance. Keep it strictly for machine-readable entity clarity when Q&amp;As are visible on the page.</p>
+          <div id="faq-list" class="repeater-list"></div>
+          <button type="button" class="btn" id="btn-add-faq">+ Add Question</button>
+        </div>
+      </div>
+
+      <!-- Right: Code Output -->
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>2. Generated JSON-LD</span>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="opt-wrap" checked /> &lt;script&gt; wrapper</label>
+            <label><input type="checkbox" id="opt-minify" /> Minify</label>
+          </div>
+        </div>
+
+        <div id="val-banner" class="val-banner val-ok">Valid JSON-LD</div>
+        <pre id="json-output" class="code-panel" tabindex="0"></pre>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-schema">Copy JSON-LD</button>
+            <button type="button" class="btn" id="btn-dl-schema">Download .json</button>
+            <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener" class="btn">Google Rich Results Test ↗</a>
+            <a href="https://validator.schema.org/" target="_blank" rel="noopener" class="btn">Schema Validator ↗</a>
+          </div>
+          <span class="hint" id="schema-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <article class="kb-section">
+      <h2>2026 Schema.org Reality Check: What Still Earns Rich Results vs. What Was Retired</h2>
+      <p>
+        Many SEO guides still promote deprecated schema features. As of 2026, Google has streamlined its Search Gallery significantly. Use this reference table to focus engineering hours on markup that actually delivers value.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Schema Type</th>
+              <th>Google SERP Status (2026)</th>
+              <th>Primary SEO / AI Benefit</th>
+              <th>Critical Implementation Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product</strong></td>
+              <td><span class="status-pill pill-active">Active Rich Results</span></td>
+              <td>Price, availability, star ratings, shipping &amp; return badges</td>
+              <td>Include <code>offers.shippingDetails</code> &amp; <code>hasMerchantReturnPolicy</code> for full Merchant Listings</td>
+            </tr>
+            <tr>
+              <td><strong>LocalBusiness</strong></td>
+              <td><span class="status-pill pill-active">Active / Local Graph</span></td>
+              <td>Maps alignment, opening hours, NAP entity disambiguation</td>
+              <td>Match exact Name, Address, Phone with Google Business Profile</td>
+            </tr>
+            <tr>
+              <td><strong>Article / BlogPosting</strong></td>
+              <td><span class="status-pill pill-active">Active (Top Stories / Dates)</span></td>
+              <td>Author attribution, publish/update freshness, E-E-A-T</td>
+              <td>Always link <code>author.url</code> to a real bio page with <code>Person</code> markup</td>
+            </tr>
+            <tr>
+              <td><strong>Organization &amp; Person</strong></td>
+              <td><span class="status-pill pill-entity">Knowledge Graph / E-E-A-T</span></td>
+              <td>Connects brand &amp; expert entities across web and LLMs via <code>sameAs</code></td>
+              <td>Deploy <code>Organization</code> on the homepage; <code>Person</code> on author/about pages</td>
+            </tr>
+            <tr>
+              <td><strong>SoftwareApplication</strong></td>
+              <td><span class="status-pill pill-active">Active Rich Results</span></td>
+              <td>Pricing tier, OS compatibility, and review stars</td>
+              <td>Requires <code>offers</code> and <code>applicationCategory</code></td>
+            </tr>
+            <tr>
+              <td><strong>BreadcrumbList</strong></td>
+              <td><span class="status-pill pill-active">Active (Desktop SERP)</span></td>
+              <td>Clean hierarchy path on desktop; clarifies site architecture</td>
+              <td>Use absolute URLs and mirror visible page breadcrumbs</td>
+            </tr>
+            <tr>
+              <td><strong>FAQPage</strong></td>
+              <td><span class="status-pill pill-retired">SERP Dropdowns Retired (May 2026)</span></td>
+              <td>No Google rich result; safe to keep only for machine Q&amp;A clarity</td>
+              <td>Never fabricate hidden FAQs; match visible text 1:1</td>
+            </tr>
+            <tr>
+              <td><strong>HowTo / Course Info / ClaimReview</strong></td>
+              <td><span class="status-pill pill-retired">Retired by Google</span></td>
+              <td>Zero visual enhancement in Google Search</td>
+              <td>Do not waste dev sprints building custom widgets solely for these</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Pro Tip: Connecting Entities with <code>@id</code> &amp; <code>@graph</code></h3>
+      <p>
+        Instead of dropping isolated JSON-LD snippets on every template, assign permanent <code>@id</code> anchors (for example, <code>https://yourdomain.com/#organization</code>). Your <code>Article</code> schema can then reference <code>"publisher": { "@id": "https://yourdomain.com/#organization" }</code>, building a clean, unambiguous knowledge graph for search crawlers and AI retrieval pipelines.
+      </p>
+    </article>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Need Enterprise Schema Architecture or Programmatic JSON-LD?</h2>
+        <p>
+          Built by <strong>Anton Cherevashko</strong> — Private SEO &amp; AI Search (AEO/GEO) Specialist since 2012 (400+ projects, Google Webmasters Product Expert). I design clean <code>@graph</code> entity schemas for e-commerce, SaaS, and multi-regional sites.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Discuss Technical SEO →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Methodology &amp; Engineering by <a href="https://cherevashko.com/" target="_blank" rel="noopener">Anton Cherevashko</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/schema-gen.js" defer></script>
+</body>
+</html>

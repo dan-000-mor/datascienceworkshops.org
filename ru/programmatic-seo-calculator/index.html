@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор Programmatic SEO: масштаб, краулинговый бюджет и матрица формул | Data Science Workshops</title>
+  <meta name="description" content="Рассчитайте количество страниц для Programmatic SEO, безопасный темп выкатки батчами по DR домена, риск Thin Content и прогноз трафика по длинному хвосту." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/ru/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Калькулятор потенциала и архитектуры Programmatic SEO" />
+  <meta property="og:description" content="Оцените объём генерации URL, процент индексации, размер батчей и готовую структуру URL/Title/H1 для программного SEO." />
+  <meta property="og:url" content="https://datascienceworkshops.org/ru/programmatic-seo-calculator/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .serp-box { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px; margin: 14px 0; }
+    .serp-url { font-size: 0.78rem; color: #065f46; font-family: var(--mono); word-break: break-all; }
+    .serp-title { font-size: 1.02rem; font-weight: 700; color: #1d4ed8; margin: 4px 0; }
+    .serp-h1 { font-size: 0.85rem; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+    .serp-hub { font-size: 0.76rem; color: var(--text-muted); font-family: var(--mono); }
+    input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Калькулятор масштаба и потенциала Programmatic SEO",
+        "url": "https://datascienceworkshops.org/ru/programmatic-seo-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Антон Черевашко",
+          "jobTitle": "Частный SEO и AI-специалист (AEO/GEO)",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Инструменты SEO", "item": "https://datascienceworkshops.org/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "pSEO Потенциал", "item": "https://datascienceworkshops.org/ru/programmatic-seo-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Сколько уникальных данных нужно странице в Programmatic SEO, чтобы не попасть под фильтр?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Стремитесь к 40–50%+ уникальной ценности на каждом URL: локальные цены, таблицы характеристик, расчётные показатели, отзывы или графики, а не простая подстановка города в одинаковый шаблонный абзац."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли выкладывать 10 000 сгенерированных страниц в первый день?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Не рекомендуется, особенно для доменов с DR ниже 40. Выкатка батчами (по 250–1000 страниц в месяц) позволяет контролировать индекс в Google Search Console и не перегружать краулинговый бюджет."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что делать с комбинациями фильтров или городов, где нет товаров/предложений?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Никогда не открывайте к индексации пустые комбинации со статусом 200 OK. Либо не генерируйте их вообще, либо закрывайте тегом noindex до появления реальных позиций."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="Инструменты SEO">
+        <a href="/ru/" class="nav-link">1. ROI Калькулятор</a>
+        <a href="/ru/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/ru/anchor-ratio-calculator/" class="nav-link">3. Анкор-лист</a>
+        <a href="/ru/geo-ai-readiness/" class="nav-link">4. GEO / AI Аудит</a>
+        <a href="/ru/programmatic-seo-calculator/" class="nav-link active">5. pSEO Потенциал</a>
+      </nav>
+      <div class="lang-switch" aria-label="Переключатель языка">
+        <a href="/programmatic-seo-calculator/" hreflang="en" lang="en">EN</a>
+        <span class="current">RU</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Архитектура и краулинговый бюджет</span>
+      <h1>Калькулятор масштаба и потенциала Programmatic SEO</h1>
+      <p class="hero-sub">
+        Рассчитайте количество генерируемых URL, безопасные батчи выкатки под траст домена (DR), процент индексации, риск Thin Content и живой шаблон URL/Title/H1.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Калькулятор pSEO">
+      <!-- Левая колонка -->
+      <div class="card">
+        <div class="card-title"><span>Параметры матрицы и домена</span></div>
+
+        <div class="presets-wrap" aria-label="Модели pSEO">
+          <button type="button" class="preset-chip active" data-ppreset="saas">Интеграции SaaS</button>
+          <button type="button" class="preset-chip" data-ppreset="local">Услуга + Гео</button>
+          <button type="button" class="preset-chip" data-ppreset="ecom">Подбор запчастей</button>
+          <button type="button" class="preset-chip" data-ppreset="vs">Сравнения (X vs Y)</button>
+          <button type="button" class="preset-chip" data-ppreset="tpl">Шаблоны документов</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-ent">Базовые сущности (шт.)</label><input type="number" id="p-ent" value="50" min="1" /></div>
+          <div class="field"><label for="p-m1">Модификатор 1 (города/модели)</label><input type="number" id="p-m1" value="40" min="1" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-m2">Модификатор 2 (1 = 2D матрица)</label><input type="number" id="p-m2" value="1" min="1" /></div>
+          <div class="field"><label for="p-vol">Ср. частотность 1 стр./мес</label><input type="number" id="p-vol" value="35" min="0" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-uniq">Доля уникальных данных (%)</label><input type="number" id="p-uniq" value="55" min="5" max="100" /></div>
+          <div class="field">
+            <label for="p-dr">Траст домена (DR)</label>
+            <select id="p-dr">
+              <option value="new">Новый / Низкий (DR &lt; 15)</option>
+              <option value="growing" selected>Растущий (DR 15–40)</option>
+              <option value="est">Трастовый (DR 40+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-ctr">Ожидаемый CTR (%)</label><input type="number" id="p-ctr" value="7" min="0.1" max="100" step="0.5" /></div>
+          <div class="field"><label for="p-cr">Конверсия (CR %)</label><input type="number" id="p-cr" value="2.2" min="0" max="100" step="0.1" /></div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+        <div class="card-title" style="font-size:0.98rem;"><span>Конструктор примера URL и H1</span></div>
+
+        <div class="field-row">
+          <div class="field"><label for="ex-ent">Пример сущности</label><input type="text" id="ex-ent" value="Slack" /></div>
+          <div class="field"><label for="ex-mod">Пример модификатора</label><input type="text" id="ex-mod" value="HubSpot" /></div>
+        </div>
+        <div class="field"><label for="ex-path">Корневой раздел (Хаб)</label><input type="text" id="ex-path" value="/integrations/" /></div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="card sticky-panel">
+        <div class="card-title"><span>План выкатки и архитектура</span></div>
+
+        <div id="pseo-risk" class="val-banner val-ok">Низкий риск</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Всего страниц в матрице</div>
+            <div class="kpi-val" id="out-pages">2 000</div>
+            <div class="kpi-sub" id="out-sitemap">1 файл(а) sitemap.xml</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Прогноз в индексе Google</div>
+            <div class="kpi-val" id="out-indexed">1 520 (76%)</div>
+            <div class="kpi-sub">Зависит от DR и уникальности</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Безопасный батч / мес.</div>
+            <div class="kpi-val" id="out-batch">1 000</div>
+            <div class="kpi-sub">Полная выкатка: <strong id="out-rollout">2 мес.</strong></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Потенциал НЧ-трафика</div>
+            <div class="kpi-val" id="out-traffic">3 724</div>
+            <div class="kpi-sub">Органических визитов / мес.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Ожидаемые конверсии</div>
+            <div class="kpi-val" id="out-leads">82</div>
+            <div class="kpi-sub">Лидов / заявок / заказов в мес.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Глубина вложенности</div>
+            <div class="kpi-val">&le; 3 клика</div>
+            <div class="kpi-sub">Через HTML-хабы и перелинковку</div>
+          </div>
+        </div>
+
+        <div class="serp-box">
+          <div class="serp-url" id="prev-url">https://yourdomain.com/integrations/slack-hubspot/</div>
+          <div class="serp-title" id="prev-title">Slack (HubSpot) — цены и сравнение</div>
+          <div class="serp-h1" id="prev-h1">H1: Slack для HubSpot</div>
+          <div class="serp-hub" id="prev-hub">Хаб: /integrations/ → /integrations/slack/</div>
+        </div>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-spec">Копировать ТЗ (Markdown)</button>
+            <button type="button" class="btn" id="btn-copy-link">Ссылка на расчёт</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- База знаний -->
+    <article class="kb-section">
+      <h2>10 проверенных формул и паттернов Programmatic SEO</h2>
+      <p>
+        Успешный pSEO — это не генерация «воды» через нейросети, а превращение структурированных баз данных в узкоспециализированные посадочные страницы под конкретный коммерческий или информационный спрос.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Паттерн</th>
+              <th>Формула запроса</th>
+              <th>Примеры ниш</th>
+              <th>Обязательный уникальный блок данных</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Матрица интеграций</strong></td><td><code>Интеграция [Сервис A] и [Сервис B]</code></td><td>B2B SaaS (модель Zapier)</td><td>Список триггеров, сценарии, пошаговая настройка</td></tr>
+            <tr><td><strong>Прямое сравнение</strong></td><td><code>[Продукт A] или [Продукт B]</code></td><td>SaaS, сервисы, гаджеты</td><td>Таблица отличий, разница в тарифах, баллы</td></tr>
+            <tr><td><strong>Услуга + Локация</strong></td><td><code>[Услуга] в [Район / Город]</code></td><td>Клиники, ремонт, юристы</td><td>Локальный прайс, карта, врачи/мастера, отзывы</td></tr>
+            <tr><td><strong>Подбор совместимости</strong></td><td><code>[Запчасть / Аксессуар] для [Модель]</code></td><td>Автотовары, электроника</td><td>OEM-артикулы, габариты, годы выпуска</td></tr>
+            <tr><td><strong>Каталог шаблонов</strong></td><td><code>Шаблон [Документ] для [Сфера]</code></td><td>Юриспруденция, HR, дизайн</td><td>Превью документа, скачивание, переменные</td></tr>
+            <tr><td><strong>Калькулятор цен / зарплат</strong></td><td><code>Стоимость [Процедура/Роль] в [Город]</code></td><td>Медицина, недвижимость, HR</td><td>Медиана цен, вилка «от–до», динамика</td></tr>
+            <tr><td><strong>Справочник ошибок</strong></td><td><code>Как исправить ошибку [Код] в [ПО]</code></td><td>IT, DevTools, техника</td><td>Причина сбоя, команды CLI, скриншот лога</td></tr>
+            <tr><td><strong>Страницы альтернатив</strong></td><td><code>Аналоги и альтернативы [Бренд]</code></td><td>SaaS, маркетплейсы</td><td>Фильтры, плюсы/минусы, чек-лист миграции</td></tr>
+            <tr><td><strong>Конвертеры единиц</strong></td><td><code>Перевести [Величина A] в [Величина B]</code></td><td>Финансы, инженерия</td><td>JS-калькулятор + таблица значений</td></tr>
+            <tr><td><strong>Рейтинги и подборки</strong></td><td><code>Топ [N] [Категория] в [Локация]</code></td><td>Недвижимость, туризм, агентства</td><td>Проверенные оценки, фильтры, адреса</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4 правила защиты от санкций Google (Scaled Content Abuse)</h3>
+      <ul>
+        <li><strong>Правило 1 — Никаких пустых страниц:</strong> если по комбинации «Запчасть + Модель» или «Услуга + Город» нет ни одного предложения, не генерируйте URL со статусом 200 OK (исключайте из сборки или ставьте <code>noindex</code>).</li>
+        <li><strong>Правило 2 — Динамические таблицы и калькуляторы:</strong> на каждой странице должны меняться не только слова в H1, но и таблицы характеристик, расчётные цифры или локальные данные.</li>
+        <li><strong>Правило 3 — Хаб-перелинковка:</strong> не оставляйте тысячи страниц «сиротами» только в карте сайта. Ведите к ним через категории-хабы, пагинацию и блок из 4–6 похожих ссылок внутри шаблона.</li>
+        <li><strong>Правило 4 — Чистка через 90 дней:</strong> снимите отчёт из Google Search Console через 3 месяца; кластеры с нулевыми показами удалите или закройте в <code>noindex</code>, чтобы не размывать краулинговый бюджет.</li>
+      </ul>
+    </article>
+
+    <section class="kb-section" aria-label="Частые вопросы">
+      <h2>Частые вопросы (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>Сколько уникальных данных нужно странице в Programmatic SEO, чтобы не попасть под фильтр?</summary>
+        <p>Стремитесь к 40–50%+ уникальной ценности на каждом URL: локальные цены, таблицы характеристик, расчётные показатели, отзывы или графики, а не простая подстановка города в одинаковый шаблонный абзац.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Можно ли выкладывать 10 000 сгенерированных страниц в первый день?</summary>
+        <p>Не рекомендуется, особенно для доменов с DR ниже 40. Выкатка батчами (по 250–1000 страниц в месяц) позволяет контролировать индекс в Google Search Console и не перегружать краулинговый бюджет.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Что делать с комбинациями фильтров или городов, где нет товаров/предложений?</summary>
+        <p>Никогда не открывайте к индексации пустые комбинации со статусом 200 OK. Либо не генерируйте их вообще, либо закрывайте тегом noindex до появления реальных позиций.</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Планируете запуск Programmatic SEO под свой проект?</h2>
+        <p>
+          Инструмент разработан <strong>Антоном Черевашко</strong> — частным SEO и AI-специалистом (AEO/GEO). В SEO с 2012 года, 400+ проектов, Почётный эксперт Google Webmasters. Проектирую безопасную pSEO-архитектуру, перелинковку и защиту от фильтров.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Обсудить pSEO-стратегию →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Разработка и методика: <a href="https://cherevashko.com/" target="_blank" rel="noopener">Антон Черевашко</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/pseo-calc.js" defer></script>
+</body>
+</html>

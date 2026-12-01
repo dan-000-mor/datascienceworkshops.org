@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programmatic SEO Scale Calculator, Crawl Budget &amp; Pattern Matrix | Data Science Workshops</title>
+  <meta name="description" content="Calculate programmatic SEO page permutations, safe monthly batch rollout, crawl budget limits, thin-content risk, and long-tail traffic potential." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/programmatic-seo-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Programmatic SEO Scale &amp; Potential Calculator" />
+  <meta property="og:description" content="Estimate pSEO page volume, indexation rate, rollout batches, and live URL/Title/H1 architecture." />
+  <meta property="og:url" content="https://datascienceworkshops.org/programmatic-seo-calculator/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .serp-box { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px; margin: 14px 0; }
+    .serp-url { font-size: 0.78rem; color: #065f46; font-family: var(--mono); word-break: break-all; }
+    .serp-title { font-size: 1.02rem; font-weight: 700; color: #1d4ed8; margin: 4px 0; }
+    .serp-h1 { font-size: 0.85rem; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+    .serp-hub { font-size: 0.76rem; color: var(--text-muted); font-family: var(--mono); }
+    input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Programmatic SEO Scale & Rollout Calculator",
+        "url": "https://datascienceworkshops.org/programmatic-seo-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Anton Cherevashko",
+          "jobTitle": "Private SEO & AI Search (GEO) Specialist",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SEO Tools", "item": "https://datascienceworkshops.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Programmatic SEO Calculator", "item": "https://datascienceworkshops.org/programmatic-seo-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many unique data elements does a programmatic SEO page need to avoid Scaled Content Abuse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aim for at least 40–50% unique value per URL: proprietary metrics, local pricing, dynamic HTML comparison tables, interactive widgets, or verified reviews rather than swapping only city or keyword names in identical boilerplate paragraphs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should you publish 10,000 programmatic pages on day one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, especially on domains with DR under 40. Rolling out in controlled batches (250–1,000 pages per month) lets you monitor indexation rates in Google Search Console and prevents crawl-budget exhaustion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a pSEO combination has zero matching records?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never publish empty filter or zero-result pages as indexable 200 OK URLs. Either exclude zero-data combinations from generation or apply a noindex tag until real inventory or data exists."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="SEO Tools">
+        <a href="/" class="nav-link">1. ROI Calculator</a>
+        <a href="/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/anchor-ratio-calculator/" class="nav-link">3. Anchor Ratio</a>
+        <a href="/geo-ai-readiness/" class="nav-link">4. GEO / AI Audit</a>
+        <a href="/programmatic-seo-calculator/" class="nav-link active">5. pSEO Scale</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language switcher">
+        <span class="current">EN</span>
+        <a href="/ru/programmatic-seo-calculator/" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Architecture &amp; Crawl Budget Modeling</span>
+      <h1>Programmatic SEO Scale &amp; Potential Calculator</h1>
+      <p class="hero-sub">
+        Calculate total page permutations, safe rollout batches by Domain Rating, expected indexation rates, thin-content risk, and live hub-and-spoke URL architecture.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="pSEO Calculator">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <div class="card-title"><span>Matrix &amp; Domain Parameters</span></div>
+
+        <div class="presets-wrap" aria-label="pSEO model presets">
+          <button type="button" class="preset-chip active" data-ppreset="saas">SaaS Integrations</button>
+          <button type="button" class="preset-chip" data-ppreset="local">Local Geo Services</button>
+          <button type="button" class="preset-chip" data-ppreset="ecom">E-commerce Finder</button>
+          <button type="button" class="preset-chip" data-ppreset="vs">Tool Comparisons (vs)</button>
+          <button type="button" class="preset-chip" data-ppreset="tpl">Templates / Docs</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-ent">Core Entities (Count)</label><input type="number" id="p-ent" value="50" min="1" /></div>
+          <div class="field"><label for="p-m1">Modifier 1 (Cities / Apps)</label><input type="number" id="p-m1" value="40" min="1" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-m2">Modifier 2 (1 = 2D Matrix)</label><input type="number" id="p-m2" value="1" min="1" /></div>
+          <div class="field"><label for="p-vol">Avg Search Vol / Page</label><input type="number" id="p-vol" value="35" min="0" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-uniq">Unique Data Share (%)</label><input type="number" id="p-uniq" value="55" min="5" max="100" /></div>
+          <div class="field">
+            <label for="p-dr">Domain Authority Tier</label>
+            <select id="p-dr">
+              <option value="new">New / Low (DR &lt; 15)</option>
+              <option value="growing" selected>Growing (DR 15–40)</option>
+              <option value="est">Established (DR 40+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="p-ctr">Expected Avg CTR (%)</label><input type="number" id="p-ctr" value="7" min="0.1" max="100" step="0.5" /></div>
+          <div class="field"><label for="p-cr">Conversion Rate (%)</label><input type="number" id="p-cr" value="2.2" min="0" max="100" step="0.1" /></div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+        <div class="card-title" style="font-size:0.98rem;"><span>Live Template Previewer</span></div>
+
+        <div class="field-row">
+          <div class="field"><label for="ex-ent">Sample Entity</label><input type="text" id="ex-ent" value="Slack" /></div>
+          <div class="field"><label for="ex-mod">Sample Modifier</label><input type="text" id="ex-mod" value="HubSpot" /></div>
+        </div>
+        <div class="field"><label for="ex-path">Parent Hub Path</label><input type="text" id="ex-path" value="/integrations/" /></div>
+      </div>
+
+      <!-- Right: Outputs -->
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Rollout Forecast &amp; Architecture</span></div>
+
+        <div id="pseo-risk" class="val-banner val-ok">Low Risk</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Total Generated URLs</div>
+            <div class="kpi-val" id="out-pages">2,000</div>
+            <div class="kpi-sub" id="out-sitemap">1 XML sitemap shard(s)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. Indexed Pages</div>
+            <div class="kpi-val" id="out-indexed">1,520 (76%)</div>
+            <div class="kpi-sub">Based on DR &amp; data uniqueness</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Safe Batch Pace / mo</div>
+            <div class="kpi-val" id="out-batch">1,000</div>
+            <div class="kpi-sub">Rollout duration: <strong id="out-rollout">2 mo</strong></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Projected Long-Tail Traffic</div>
+            <div class="kpi-val" id="out-traffic">3,724</div>
+            <div class="kpi-sub">Monthly organic visits</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. Monthly Conversions</div>
+            <div class="kpi-val" id="out-leads">82</div>
+            <div class="kpi-sub">Leads / signups / orders</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Max Click Depth Target</div>
+            <div class="kpi-val">&le; 3 clicks</div>
+            <div class="kpi-sub">Via HTML hubs &amp; sibling links</div>
+          </div>
+        </div>
+
+        <div class="serp-box">
+          <div class="serp-url" id="prev-url">https://yourdomain.com/integrations/slack-hubspot/</div>
+          <div class="serp-title" id="prev-title">Slack in HubSpot — 2026 Comparison</div>
+          <div class="serp-h1" id="prev-h1">H1: Best Slack Options in HubSpot</div>
+          <div class="serp-hub" id="prev-hub">Parent Hub: /integrations/ → /integrations/slack/</div>
+        </div>
+
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-spec">Copy Architecture Spec (Markdown)</button>
+            <button type="button" class="btn" id="btn-copy-link">Copy Share Link</button>
+          </div>
+          <span class="hint" id="copy-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <article class="kb-section">
+      <h2>10 Proven Programmatic SEO Formulas &amp; Patterns</h2>
+      <p>
+        Successful programmatic SEO avoids spinning thin text. Instead, it turns structured datasets into dedicated, high-intent landing pages that answer specific queries better than generic blog posts.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>pSEO Pattern</th>
+              <th>Formula</th>
+              <th>Real-World Niche</th>
+              <th>Essential Unique Data Block</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Integration Matrix</strong></td><td><code>[App A] + [App B] integration</code></td><td>B2B SaaS (Zapier model)</td><td>Supported triggers, actions, setup steps</td></tr>
+            <tr><td><strong>Head-to-Head Comparison</strong></td><td><code>[Product A] vs [Product B]</code></td><td>SaaS, FinTech, Gadgets</td><td>Feature matrix table, pricing delta, score</td></tr>
+            <tr><td><strong>Local Service + Geo</strong></td><td><code>[Service] in [City / District]</code></td><td>Clinics, Legal, Home Services</td><td>Local pricing, map, specialists, reviews</td></tr>
+            <tr><td><strong>Compatibility Finder</strong></td><td><code>[Part / Accessory] for [Model]</code></td><td>Auto Parts, Electronics</td><td>Fitment specs, OEM numbers, dimensions</td></tr>
+            <tr><td><strong>Template Directory</strong></td><td><code>[Document] template for [Role]</code></td><td>HR, Legal, Notion/Canva</td><td>Live preview, downloadable file, variables</td></tr>
+            <tr><td><strong>Salary / Cost Benchmarks</strong></td><td><code>[Job / Procedure] cost in [City]</code></td><td>HR Tech, Medical, Travel</td><td>Percentile ranges, local tax/cost table</td></tr>
+            <tr><td><strong>Glossary / Error Codes</strong></td><td><code>How to fix [Error Code] in [Tool]</code></td><td>DevTools, Cloud, IoT</td><td>Root cause, CLI snippet, log example</td></tr>
+            <tr><td><strong>Alternative Pages</strong></td><td><code>Best [Competitor] alternatives</code></td><td>SaaS, Marketplaces</td><td>Filtered cards, pros/cons, migration guide</td></tr>
+            <tr><td><strong>Conversion / Unit Tools</strong></td><td><code>Convert [Unit A] to [Unit B]</code></td><td>Finance, Engineering</td><td>Instant JS calculator + reference table</td></tr>
+            <tr><td><strong>Directory / Best-Of</strong></td><td><code>Top [N] [Category] in [Location]</code></td><td>Travel, Real Estate, Agencies</td><td>Verified ratings, filters, distance/price</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4 Rules to Avoid Google Scaled Content Abuse Penalties</h3>
+      <ul>
+        <li><strong>Rule 1 — Never Ship Empty Permutations:</strong> If a combination has zero products, zero providers, or zero unique data rows, exclude it or output <code>noindex</code>.</li>
+        <li><strong>Rule 2 — Inject Structured Data &amp; Visuals:</strong> Include dynamic <code>&lt;table&gt;</code> comparisons, charts, or calculators per page—not just a swapped city name in an H1.</li>
+        <li><strong>Rule 3 — Hub-and-Spoke Internal Linking:</strong> Never leave 5,000 pages orphaned in a sitemap. Link through category hubs, pagination, and 4–6 contextual sibling links on every leaf page.</li>
+        <li><strong>Rule 4 — 90-Day Pruning Cycle:</strong> Audit Google Search Console after 90 days; consolidate or <code>noindex</code> clusters with zero impressions and zero clicks so crawl budget stays focused on winners.</li>
+      </ul>
+    </article>
+
+    <section class="kb-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>How many unique data elements does a programmatic SEO page need to avoid Scaled Content Abuse?</summary>
+        <p>Aim for at least 40–50% unique value per URL: proprietary metrics, local pricing, dynamic HTML comparison tables, interactive widgets, or verified reviews rather than swapping only city or keyword names in identical boilerplate paragraphs.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Should you publish 10,000 programmatic pages on day one?</summary>
+        <p>No, especially on domains with DR under 40. Rolling out in controlled batches (250–1,000 pages per month) lets you monitor indexation rates in Google Search Console and prevents crawl-budget exhaustion.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happens if a pSEO combination has zero matching records?</summary>
+        <p>Never publish empty filter or zero-result pages as indexable 200 OK URLs. Either exclude zero-data combinations from generation or apply a noindex tag until real inventory or data exists.</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Planning a Programmatic SEO Architecture for Your Business?</h2>
+        <p>
+          Built by <strong>Anton Cherevashko</strong> — Private SEO &amp; AI Search (AEO/GEO) Specialist since 2012 (400+ projects, Google Webmasters Product Expert). I design safe pSEO data schemas, internal linking topologies, and indexation guardrails.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Consult on pSEO Strategy →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Methodology &amp; Engineering by <a href="https://cherevashko.com/" target="_blank" rel="noopener">Anton Cherevashko</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/pseo-calc.js" defer></script>
+</body>
+</html>

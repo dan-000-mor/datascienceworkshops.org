@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO / AI-аудит сайта, robots.txt под нейросети и генератор llms.txt | Data Science Workshops</title>
+  <meta name="description" content="Проверьте готовность сайта к ответам ChatGPT, Perplexity и Google AI Overviews (GEO/AEO). Скоринг по 20 критериям, настройка robots.txt под OAI-SearchBot и GPTBot и генератор llms.txt." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://datascienceworkshops.org/ru/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="en" href="https://datascienceworkshops.org/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="ru" href="https://datascienceworkshops.org/ru/geo-ai-readiness/" />
+  <link rel="alternate" hreflang="x-default" href="https://datascienceworkshops.org/geo-ai-readiness/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Чек-лист готовности к AI-поиску (GEO) и генератор llms.txt" />
+  <meta property="og:description" content="Аудит сайта под нейросети (20 критериев) + конструктор robots.txt с разделением ботов поиска и обучения + генератор llms.txt." />
+  <meta property="og:url" content="https://datascienceworkshops.org/ru/geo-ai-readiness/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tool-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s; }
+    .tool-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: var(--shadow); }
+    .pillar-group { margin-bottom: 18px; }
+    .pillar-head { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 8px; }
+    .chk-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; background: var(--bg); font-size: 0.86rem; font-weight: 500; cursor: pointer; }
+    .chk-row input { margin-top: 3px; cursor: pointer; }
+    .impact-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
+    .imp-high { background: #fef2f2; color: #b91c1c; }
+    .imp-med { background: #fffbeb; color: #b45309; }
+    .imp-search { background: #ecfdf5; color: #065f46; margin-left: 6px; }
+    .imp-train { background: #eff6ff; color: #1d4ed8; margin-left: 6px; }
+    .score-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .score-big { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .pbar-track { height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .pbar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .pbar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; color: var(--text-muted); }
+    .fix-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .fix-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); }
+    .bot-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; background: var(--bg); }
+    .code-panel { background: #0f172a; color: #e2e8f0; border-radius: 11px; padding: 16px; font-family: var(--mono); font-size: 0.81rem; line-height: 1.55; overflow-x: auto; max-height: 440px; white-space: pre; margin: 10px 0 14px; }
+    .val-banner { padding: 11px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px; border: 1px solid transparent; }
+    .val-ok { background: var(--success-soft); color: #065f46; border-color: #a7f3d0; }
+    .val-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .val-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .repeater-item { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .repeater-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .btn-xs { padding: 3px 8px; font-size: 0.75rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--danger); font-weight: 600; }
+    input[type="text"], input[type="url"], textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.9rem; font-family: var(--font); color: var(--text); background: var(--surface); }
+    textarea { resize: vertical; min-height: 64px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GEO-аудит готовности к AI-поиску и генератор llms.txt",
+        "url": "https://datascienceworkshops.org/ru/geo-ai-readiness/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Person",
+          "name": "Антон Черевашко",
+          "jobTitle": "Частный SEO и AI-специалист (AEO/GEO)",
+          "url": "https://cherevashko.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Инструменты SEO", "item": "https://datascienceworkshops.org/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "GEO / AI Аудит", "item": "https://datascienceworkshops.org/ru/geo-ai-readiness/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "В чём разница между OAI-SearchBot и GPTBot в robots.txt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GPTBot собирает страницы для обучения моделей OpenAI, а OAI-SearchBot индексирует сайты для показа ссылок и цитат в живом поиске ChatGPT Search. Вы можете закрыть GPTBot, оставив OAI-SearchBot открытым."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Гарантирует ли файл llms.txt попадание в ответы ChatGPT или Google AI Overviews?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. llms.txt — это полезный Markdown-указатель для ИИ-агентов и сканеров документации, но реальное цитирование зависит от доступа ботов в robots.txt, серверного HTML, уникальных фактов и внешнего авторитета бренда."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как работают директивы Google-Extended и Applebot-Extended?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Это управляющие токены, а не отдельные краулеры. Запрет Google-Extended исключает контент из обучения Gemini, не влияя на индексацию и позиции в классическом поиске Google."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand">
+        <span>DataScienceWorkshops</span>
+        <span class="brand-badge">SEO Lab</span>
+      </a>
+      <nav class="nav-tools" aria-label="Инструменты SEO">
+        <a href="/ru/" class="nav-link">1. ROI Калькулятор</a>
+        <a href="/ru/schema-generator/" class="nav-link">2. Schema JSON-LD</a>
+        <a href="/ru/anchor-ratio-calculator/" class="nav-link">3. Анкор-лист</a>
+        <a href="/ru/geo-ai-readiness/" class="nav-link active">4. GEO / AI Аудит</a>
+        <a href="/ru/programmatic-seo-calculator/" class="nav-link">5. pSEO Потенциал</a>
+      </nav>
+      <div class="lang-switch" aria-label="Переключатель языка">
+        <a href="/geo-ai-readiness/" hreflang="en" lang="en">EN</a>
+        <span class="current">RU</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">GEO / AEO Набор · Боты и стандарты 2026</span>
+      <h1>GEO-аудит сайта для AI-поиска, robots.txt и генератор llms.txt</h1>
+      <p class="hero-sub">
+        Оцените готовность сайта к цитированию в ChatGPT Search, Perplexity, Claude и Google AI Overviews — и сразу сгенерируйте правила <code>robots.txt</code> и файл <code>llms.txt</code>.
+      </p>
+    </section>
+
+    <div class="tool-tabs" role="tablist">
+      <button type="button" class="tool-tab active" data-tooltab="scorer">1. Скоринг GEO (20 критериев)</button>
+      <button type="button" class="tool-tab" data-tooltab="robots">2. Конструктор robots.txt для AI</button>
+      <button type="button" class="tool-tab" data-tooltab="llms">3. Генератор llms.txt</button>
+    </div>
+
+    <!-- ПАНЕЛЬ 1: СКОРИНГ -->
+    <section class="calc-grid" data-toolpanel="scorer" aria-label="GEO-скоринг">
+      <div class="card">
+        <div class="card-title">
+          <span>Чек-лист проверки</span>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-geo-all" style="padding:5px 10px;font-size:0.78rem;">Выбрать все</button>
+            <button type="button" class="btn" id="btn-geo-none" style="padding:5px 10px;font-size:0.78rem;">Сбросить</button>
+          </div>
+        </div>
+        <div id="geo-checklist"></div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="score-head">
+          <span class="card-title" style="margin:0;">Индекс готовности GEO</span>
+          <span class="score-big" id="geo-score-val">30 / 100</span>
+        </div>
+        <div class="pbar-track" style="height:14px;">
+          <div class="pbar-fill" id="geo-score-fill" style="width:30%;"></div>
+        </div>
+        <div id="geo-score-banner" class="val-banner val-danger">Низкая готовность</div>
+
+        <div id="pillar-bars" style="margin-bottom:14px;"></div>
+
+        <div class="card-title" style="font-size:0.95rem;margin-bottom:6px;"><span>План приоритетных доработок</span></div>
+        <div class="fix-list" id="action-plan"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-geo">Копировать аудит (Markdown)</button>
+          <span class="hint" id="geo-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПАНЕЛЬ 2: ROBOTS.TXT -->
+    <section class="calc-grid" data-toolpanel="robots" style="display:none;" aria-label="Конструктор robots.txt под AI">
+      <div class="card">
+        <div class="card-title"><span>Политика для AI-краулеров 2026</span></div>
+        <div class="presets-wrap">
+          <button type="button" class="preset-chip active" data-rpreset="citation">Только цитирование (Поиск — да, Обучение — нет)</button>
+          <button type="button" class="preset-chip" data-rpreset="all">Разрешить всех AI</button>
+          <button type="button" class="preset-chip" data-rpreset="block">Запретить всех AI</button>
+        </div>
+        <div class="field">
+          <label for="r-sitemap">URL карты сайта (Sitemap)</label>
+          <input type="url" id="r-sitemap" value="https://example.com/sitemap.xml" />
+        </div>
+        <div id="bot-list"></div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Готовые директивы robots.txt</span></div>
+        <pre id="robots-output" class="code-panel" tabindex="0"></pre>
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-robots">Копировать правила</button>
+            <button type="button" class="btn" id="btn-dl-robots">Скачать robots.txt</button>
+          </div>
+          <span class="hint" id="robots-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПАНЕЛЬ 3: LLMS.TXT -->
+    <section class="calc-grid" data-toolpanel="llms" style="display:none;" aria-label="Генератор llms.txt">
+      <div class="card">
+        <div class="card-title"><span>Описание сайта и ключевые разделы</span></div>
+        <div class="field"><label for="l-brand">Название бренда / сайта (H1)</label><input type="text" id="l-brand" value="Acme Cloud Platform" /></div>
+        <div class="field"><label for="l-summary">Краткое резюме (&gt; Цитата)</label><textarea id="l-summary">Acme Cloud — платформа автоматизации и аналитики для B2B-команд и SaaS-продуктов.</textarea></div>
+        <div class="field"><label for="l-section">Заголовок основного блока (H2)</label><input type="text" id="l-section" value="Ключевые разделы" /></div>
+
+        <div id="llms-links-list"></div>
+        <button type="button" class="btn" id="btn-add-llms" style="margin-bottom:14px;">+ Добавить страницу</button>
+
+        <div class="field-row">
+          <div class="field"><label for="l-opt-title">Доп. раздел (Optional)</label><input type="text" id="l-opt-title" value="История обновлений" /></div>
+          <div class="field"><label for="l-opt-url">URL доп. раздела</label><input type="url" id="l-opt-url" value="https://example.com/changelog" /></div>
+        </div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title"><span>Готовый файл /llms.txt (Markdown)</span></div>
+        <pre id="llms-output" class="code-panel" tabindex="0"></pre>
+        <div class="actions-bar">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btn-copy-llms">Копировать llms.txt</button>
+            <button type="button" class="btn" id="btn-dl-llms">Скачать llms.txt</button>
+          </div>
+          <span class="hint" id="llms-status" aria-live="polite" style="color:var(--success);font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- База знаний -->
+    <article class="kb-section">
+      <h2>Матрица AI-краулеров 2026: поиск vs обучение моделей</h2>
+      <p>
+        Типичная ошибка при настройке <code>robots.txt</code> — заблокировать всех AI-ботов одним шаблоном. OpenAI, Anthropic и Perplexity используют <strong>разные user-agent для обучения моделей и для живого AI-поиска</strong>. Закрыв поискового робота, вы пропадаете из ответов нейросетей.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Платформа</th>
+              <th>Поисковые боты (открывать для цитат)</th>
+              <th>Обучение моделей (опционально)</th>
+              <th>Технический нюанс</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td><code>OAI-SearchBot</code>, <code>ChatGPT-User</code></td>
+              <td><code>GPTBot</code></td>
+              <td>Правила независимы: можно закрыть <code>GPTBot</code> и оставаться в ChatGPT Search.</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic</strong></td>
+              <td><code>Claude-SearchBot</code>, <code>Claude-User</code></td>
+              <td><code>ClaudeBot</code></td>
+              <td>Запрет <code>Claude-SearchBot</code> снижает цитируемость в поиске Claude.</td>
+            </tr>
+            <tr>
+              <td><strong>Perplexity</strong></td>
+              <td><code>PerplexityBot</code>, <code>Perplexity-User</code></td>
+              <td>— (не обучает базовые LLM)</td>
+              <td>Отвечает за ссылки в ответах Perplexity; обязателен к открытию для трафика.</td>
+            </tr>
+            <tr>
+              <td><strong>Google</strong></td>
+              <td><code>Googlebot</code> (Поиск + AI Overviews)</td>
+              <td><code>Google-Extended</code> (токен)</td>
+              <td><code>Google-Extended</code> управляет обучением Gemini без ущерба для позиций в поиске.</td>
+            </tr>
+            <tr>
+              <td><strong>Apple</strong></td>
+              <td><code>Applebot</code></td>
+              <td><code>Applebot-Extended</code> (токен)</td>
+              <td>Нужен для видимости в Safari, Spotlight и ответах Siri.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <section class="kb-section" aria-label="Частые вопросы">
+      <h2>Частые вопросы (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>В чём разница между OAI-SearchBot и GPTBot в robots.txt?</summary>
+        <p>GPTBot собирает страницы для обучения моделей OpenAI, а OAI-SearchBot индексирует сайты для показа ссылок и цитат в живом поиске ChatGPT Search. Вы можете закрыть GPTBot, оставив OAI-SearchBot открытым.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Гарантирует ли файл llms.txt попадание в ответы ChatGPT или Google AI Overviews?</summary>
+        <p>Нет. llms.txt — это полезный Markdown-указатель для ИИ-агентов и сканеров документации, но реальное цитирование зависит от доступа ботов в robots.txt, серверного HTML, уникальных фактов и внешнего авторитета бренда.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Как работают директивы Google-Extended и Applebot-Extended?</summary>
+        <p>Это управляющие токены, а не отдельные краулеры. Запрет Google-Extended исключает контент из обучения Gemini, не влияя на индексацию и позиции в классическом поиске Google.</p>
+      </details>
+    </section>
+
+    <aside class="author-cta">
+      <div>
+        <h2>Хотите, чтобы ваш бренд цитировали ChatGPT, Perplexity и Google AI Overviews?</h2>
+        <p>
+          Инструмент создан <strong>Антоном Черевашко</strong> — частным SEO и AI-специалистом (AEO/GEO). В SEO с 2012 года, 400+ проектов, Почётный эксперт Google Webmasters. Объединяю классическое техническое SEO с современной GEO-оптимизацией.
+        </p>
+      </div>
+      <div>
+        <a href="https://cherevashko.com/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:13px 20px;font-size:0.95rem;">
+          Заказать GEO + SEO аудит →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 DataScienceWorkshops.org · Open SEO &amp; AI Search Data Lab</span>
+      <span>Разработка и методика: <a href="https://cherevashko.com/" target="_blank" rel="noopener">Антон Черевашко</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/geo-tool.js" defer></script>
+</body>
+</html>
