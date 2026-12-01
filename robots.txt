@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://datascienceworkshops.org/sitemap.xml
